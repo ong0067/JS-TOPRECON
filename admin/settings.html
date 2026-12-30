@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage JS TOPRECON local website preview settings.">
+  <title>Admin Settings | JS TOPRECON</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/settings.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="../js/supabase-config.js" defer></script>
+  <script src="../js/supabase-client.js" defer></script>
+  <script src="../js/site-settings.js" defer></script>
+  <script src="../js/admin-auth.js" defer></script>
+</head>
+<body class="admin-dashboard" data-admin-page="settings" hidden>
+  <div class="admin-app">
+    <button class="admin-sidebar-backdrop" type="button" data-sidebar-close aria-label="Close dashboard navigation" hidden></button>
+    <aside class="admin-sidebar" id="admin-sidebar" data-admin-sidebar aria-label="Admin sidebar">
+      <a class="admin-brand admin-sidebar__brand" href="../index.html" aria-label="JS TOPRECON home">
+        <span class="admin-brand__name">JS TOPRECON</span>
+        <span class="admin-brand__tagline">IMPORTED &amp; RECON CARS</span>
+      </a>
+      <p class="admin-sidebar__section-label">WORKSPACE</p>
+      <nav class="admin-sidebar__nav" aria-label="Admin navigation">
+        <a class="admin-sidebar__link" href="dashboard.html"><span class="admin-sidebar__icon" aria-hidden="true">01</span><span>Dashboard</span></a>
+        <a class="admin-sidebar__link" href="vehicles.html"><span class="admin-sidebar__icon" aria-hidden="true">02</span><span>Vehicles</span></a>
+        <a class="admin-sidebar__link" href="add-vehicle.html"><span class="admin-sidebar__icon" aria-hidden="true">03</span><span>Add Vehicle</span></a>
+        <a class="admin-sidebar__link" href="settings.html" aria-current="page"><span class="admin-sidebar__icon" aria-hidden="true">04</span><span>Settings</span></a>
+      </nav>
+      <div class="admin-sidebar__footer">
+        <a class="admin-sidebar__link" href="../index.html"><span class="admin-sidebar__icon" aria-hidden="true">&gt;</span><span>View Website</span></a>
+        <button class="admin-sidebar__logout" type="button" data-admin-logout>Logout</button>
+      </div>
+    </aside>
+
+    <div class="admin-content">
+      <header class="admin-topbar">
+        <div class="admin-topbar__heading">
+          <button class="admin-sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Open dashboard navigation">
+            <span></span><span></span><span></span>
+          </button>
+          <div>
+            <p class="admin-eyebrow">JS TOPRECON ADMIN</p>
+            <h1>Website Settings</h1>
+          </div>
+        </div>
+        <div class="admin-topbar__profile">
+          <span class="admin-profile__avatar" aria-hidden="true">A</span>
+          <span class="admin-profile__label">Admin Profile</span>
+          <button class="admin-topbar__logout" type="button" data-admin-logout>Logout</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <div class="admin-page-intro">
+          <div>
+            <p class="admin-eyebrow">WEBSITE CONFIGURATION</p>
+            <h2>Settings</h2>
+            <p>Preview branding and contact changes locally in this browser.</p>
+          </div>
+          <span class="admin-demo-badge">LOCAL PREVIEW</span>
+        </div>
+
+        <p class="settings-notice" role="note">
+          Local preview only: saved values stay in this browser and are not shared with visitors on other devices. Images are stored locally in browser storage; nothing is uploaded to Supabase.
+        </p>
+
+        <form class="settings-form" data-settings-form>
+          <section class="card admin-panel settings-card" aria-labelledby="settings-branding-title">
+            <div class="settings-card__heading">
+              <p class="admin-eyebrow">01 / BRANDING</p>
+              <h2 id="settings-branding-title">Website Branding</h2>
+              <p>Update the local preview identity, browser metadata, and brand colors.</p>
+            </div>
+            <div class="settings-grid">
+              <div class="settings-field">
+                <label for="settings-website-name">Website name</label>
+                <input class="form-control" id="settings-website-name" type="text" maxlength="80" required data-settings-field="branding.websiteName">
+              </div>
+              <div class="settings-field">
+                <label for="settings-browser-title">Browser title override</label>
+                <input class="form-control" id="settings-browser-title" type="text" maxlength="120" data-settings-field="branding.browserTitle" placeholder="Leave blank to keep the translated page title">
+              </div>
+              <div class="settings-field settings-field--wide">
+                <label for="settings-description">Website description</label>
+                <textarea class="form-control" id="settings-description" rows="3" maxlength="320" data-settings-field="branding.description" placeholder="Leave blank to keep each page's translated description"></textarea>
+              </div>
+              <div class="settings-field">
+                <span class="settings-field__label">Primary brand color</span>
+                <div class="settings-color-field">
+                  <input id="settings-primary-color" type="color" aria-label="Primary brand color" data-settings-field="branding.primaryColor">
+                  <span class="settings-field__help">Used for primary accents and buttons.</span>
+                </div>
+              </div>
+              <div class="settings-field">
+                <span class="settings-field__label">Secondary brand color</span>
+                <div class="settings-color-field">
+                  <input id="settings-secondary-color" type="color" aria-label="Secondary brand color" data-settings-field="branding.secondaryColor">
+                  <span class="settings-field__help">Used for lighter gold accents.</span>
+                </div>
+              </div>
+
+              <div class="settings-field settings-field--wide">
+                <span class="settings-field__label">Company logo</span>
+                <div class="settings-image-field">
+                  <div class="settings-image-field__preview">
+                    <img class="settings-image-preview" alt="Company logo preview" data-settings-preview="logo" hidden>
+                    <span class="settings-image-empty" data-settings-image-empty="logo">No logo selected</span>
+                  </div>
+                  <div class="settings-image-field__controls">
+                    <input type="file" accept=".jpg,.jpeg,.png,.webp,.svg,image/jpeg,image/png,image/webp,image/svg+xml" aria-label="Choose company logo" data-settings-image="logo">
+                    <p class="settings-field__help">JPEG, PNG, WEBP, or SVG. Maximum 512 KB. SVG is accepted for logos only.</p>
+                    <button class="button button--secondary" type="button" data-settings-image-remove="logo">Remove logo</button>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-field settings-field--wide">
+                <span class="settings-field__label">Favicon</span>
+                <div class="settings-image-field">
+                  <div class="settings-image-field__preview">
+                    <img class="settings-image-preview" alt="Favicon preview" data-settings-preview="favicon" hidden>
+                    <span class="settings-image-empty" data-settings-image-empty="favicon">No favicon selected</span>
+                  </div>
+                  <div class="settings-image-field__controls">
+                    <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-label="Choose favicon" data-settings-image="favicon">
+                    <p class="settings-field__help">JPEG, PNG, or WEBP. Maximum 128 KB.</p>
+                    <button class="button button--secondary" type="button" data-settings-image-remove="favicon">Remove favicon</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card admin-panel settings-card" aria-labelledby="settings-images-title">
+            <div class="settings-card__heading">
+              <p class="admin-eyebrow">02 / WEBSITE IMAGES</p>
+              <h2 id="settings-images-title">Homepage Images</h2>
+              <p>Preview local replacements for the existing home hero and About page showroom placeholders.</p>
+            </div>
+            <div class="settings-grid">
+              <div class="settings-field settings-field--wide">
+                <span class="settings-field__label">Homepage hero image</span>
+                <div class="settings-image-field">
+                  <div class="settings-image-field__preview">
+                    <img class="settings-image-preview" alt="Homepage hero image preview" data-settings-preview="homepageHero" hidden>
+                    <span class="settings-image-empty" data-settings-image-empty="homepageHero">No hero image selected</span>
+                  </div>
+                  <div class="settings-image-field__controls">
+                    <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-label="Choose homepage hero image" data-settings-image="homepageHero">
+                    <p class="settings-field__help">JPEG, PNG, or WEBP. Maximum 768 KB.</p>
+                    <button class="button button--secondary" type="button" data-settings-image-remove="homepageHero">Remove hero image</button>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-field settings-field--wide">
+                <span class="settings-field__label">About section image</span>
+                <div class="settings-image-field">
+                  <div class="settings-image-field__preview">
+                    <img class="settings-image-preview" alt="About image preview" data-settings-preview="about" hidden>
+                    <span class="settings-image-empty" data-settings-image-empty="about">No About image selected</span>
+                  </div>
+                  <div class="settings-image-field__controls">
+                    <input type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-label="Choose About section image" data-settings-image="about">
+                    <p class="settings-field__help">JPEG, PNG, or WEBP. Maximum 768 KB.</p>
+                    <button class="button button--secondary" type="button" data-settings-image-remove="about">Remove About image</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card admin-panel settings-card" aria-labelledby="settings-contact-title">
+            <div class="settings-card__heading">
+              <p class="admin-eyebrow">03 / COMPANY CONTACT</p>
+              <h2 id="settings-contact-title">Company &amp; Contact Information</h2>
+              <p>Contact details are editable here; email and business hours remain blank until provided.</p>
+            </div>
+            <div class="settings-grid">
+              <div class="settings-field">
+                <label for="settings-whatsapp">WhatsApp number</label>
+                <input class="form-control" id="settings-whatsapp" type="tel" autocomplete="tel" maxlength="40" data-settings-field="contact.whatsappNumber">
+                <p class="settings-field__help">Use an international number with country code. Do not include an extension.</p>
+              </div>
+              <div class="settings-field">
+                <label for="settings-email">Business email</label>
+                <input class="form-control" id="settings-email" type="email" autocomplete="email" maxlength="254" data-settings-field="contact.email">
+              </div>
+              <div class="settings-field settings-field--wide">
+                <label for="settings-address">Company address</label>
+                <textarea class="form-control" id="settings-address" rows="2" maxlength="300" data-settings-field="contact.address"></textarea>
+              </div>
+              <div class="settings-field settings-field--wide">
+                <label for="settings-maps-url">Google Maps URL</label>
+                <input class="form-control" id="settings-maps-url" type="url" maxlength="2048" data-settings-field="contact.googleMapsUrl">
+                <p class="settings-field__help">A normal Google Maps link is used; short links are not embedded as iframes.</p>
+              </div>
+              <div class="settings-field settings-field--wide">
+                <label for="settings-hours">Business hours</label>
+                <textarea class="form-control" id="settings-hours" rows="3" maxlength="500" data-settings-field="contact.businessHours" placeholder="Leave blank until confirmed"></textarea>
+              </div>
+              <div class="settings-field settings-field--wide">
+                <label for="settings-whatsapp-message">Default WhatsApp message</label>
+                <textarea class="form-control" id="settings-whatsapp-message" rows="3" maxlength="500" data-settings-field="contact.defaultWhatsAppMessage"></textarea>
+              </div>
+              <label class="admin-remember settings-field--wide" for="settings-whatsapp-enabled">
+                <input id="settings-whatsapp-enabled" type="checkbox" data-settings-field="contact.whatsappEnabled">
+                <span>Enable WhatsApp links in this browser's preview</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="card admin-panel settings-card" aria-labelledby="settings-language-title">
+            <div class="settings-card__heading">
+              <p class="admin-eyebrow">04 / LANGUAGE</p>
+              <h2 id="settings-language-title">Website Language</h2>
+              <p>The existing language selector remains active. Settings do not replace or reset the visitor's language choice.</p>
+            </div>
+            <ul class="settings-language-list" aria-label="Available website languages">
+              <li>English</li><li>简体中文</li><li>Bahasa Melayu</li>
+            </ul>
+          </section>
+
+          <p class="settings-status" data-settings-status role="status" aria-live="polite" hidden></p>
+          <div class="settings-actions">
+            <button class="button button--gold" type="submit" data-settings-save>Save Local Preview</button>
+            <button class="button button--secondary" type="button" data-settings-reset>Restore Defaults</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

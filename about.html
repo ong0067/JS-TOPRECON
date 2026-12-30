@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About JS TOPRECON." data-i18n-attr="content=seo.aboutDescription">
+  <title data-i18n="seo.aboutTitle">About Us | JS TOPRECON</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/about.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/site-analytics.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/language.js" defer></script>
+  <script src="js/site-settings.js" defer></script>
+  <script src="js/whatsapp.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label=common.mainNavigation">
+      <a class="site-brand" href="index.html" aria-label="JS TOPRECON home" data-i18n-attr="aria-label=common.homeBrandLabel">
+        <span class="site-brand__name">JS TOPRECON</span>
+        <span class="site-brand__tagline" data-i18n="common.brandTagline">Imported &amp; Recon Cars</span>
+      </a>
+      <button class="site-nav__toggle" type="button" aria-label="Toggle navigation" data-i18n-attr="aria-label=common.toggleNavigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="site-nav__links" id="primary-navigation">
+        <li><a class="site-nav__link" href="inventory.html" data-i18n="common.inventory">Inventory</a></li>
+        <li><a class="site-nav__link" href="about.html" aria-current="page" data-i18n="common.about">About</a></li>
+        <li><a class="site-nav__link" href="contact.html" data-i18n="common.contact">Contact</a></li>
+        <li><a class="site-nav__whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-whatsapp hidden data-i18n="common.whatsapp">WhatsApp</a></li>
+        <li class="site-nav__language">
+          <select class="site-nav__language-select" data-language-select aria-label="Language" data-i18n-attr="aria-label=common.language">
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+            <option value="ms">Bahasa Melayu</option>
+          </select>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <main class="about-page">
+    <nav class="about-breadcrumb container" aria-label="Breadcrumb" data-i18n-attr="aria-label=common.breadcrumb">
+      <a href="index.html" data-i18n="common.home">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" data-i18n="common.about">About</span>
+    </nav>
+
+    <section class="about-hero" aria-labelledby="about-hero-title">
+      <div class="container about-hero__inner">
+        <div class="about-hero__content">
+          <p class="about-eyebrow" data-i18n="aboutPage.heroEyebrow">ABOUT JS TOPRECON</p>
+          <h1 class="about-hero__title" id="about-hero-title" data-i18n="aboutPage.heroTitle">ABOUT JS TOPRECON</h1>
+          <p class="about-hero__description" data-i18n="aboutPage.heroDescription">Learn about JS TOPRECON's focus and how visitors can explore the collection.</p>
+        </div>
+        <div class="about-hero__visual">
+          <div class="vehicle-image-placeholder about-hero__placeholder" role="img" aria-label="Automotive showroom image placeholder" data-site-image-alt="aboutPage.configuredImageAlt" data-i18n-attr="aria-label=aboutPage.heroImageAlt">
+            <span aria-hidden="true" data-i18n="aboutPage.heroImageLabel">SHOWROOM IMAGE PLACEHOLDER</span>
+          </div>
+          <p class="about-hero__visual-note" data-i18n="aboutPage.heroImageNote">Imported and reconditioned vehicles</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section about-business" aria-labelledby="about-business-title">
+      <div class="container about-business__inner">
+        <div class="about-section__intro">
+          <p class="about-eyebrow" data-i18n="aboutPage.businessEyebrow">OUR BUSINESS</p>
+          <h2 class="about-section__title" id="about-business-title" data-i18n="aboutPage.businessTitle">Our Vehicle Focus</h2>
+          <p class="about-section__lead" data-i18n="aboutPage.businessDescription">JS TOPRECON focuses on imported and reconditioned vehicles.</p>
+        </div>
+        <dl class="about-business__details">
+          <div class="about-business__item">
+            <dt data-i18n="aboutPage.importedVehicleTitle">Imported Vehicles</dt>
+            <dd data-i18n="aboutPage.importedVehicleDescription">One of the vehicle categories at the center of JS TOPRECON's focus.</dd>
+          </div>
+          <div class="about-business__item">
+            <dt data-i18n="aboutPage.reconditionedVehicleTitle">Reconditioned Vehicles</dt>
+            <dd data-i18n="aboutPage.reconditionedVehicleDescription">The other vehicle category at the center of JS TOPRECON's focus.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="about-section about-approach" aria-labelledby="about-approach-title">
+      <div class="container">
+        <div class="section-heading about-section__heading">
+          <p class="section-heading__eyebrow" data-i18n="aboutPage.approachEyebrow">OUR APPROACH</p>
+          <h2 class="section-heading__title" id="about-approach-title" data-i18n="aboutPage.approachTitle">A Simple Way to Explore the Site</h2>
+          <p class="section-heading__description" data-i18n="aboutPage.approachDescription">The pages are arranged to move from browsing listings to reviewing details and getting in touch.</p>
+        </div>
+        <div class="about-approach__grid">
+          <article class="card about-feature">
+            <span class="about-feature__index" aria-hidden="true">01</span>
+            <h3 data-i18n="aboutPage.approachSelectionTitle">Browse at Your Pace</h3>
+            <p data-i18n="aboutPage.approachSelectionDescription">Use the inventory tools to focus on listings of interest.</p>
+          </article>
+          <article class="card about-feature">
+            <span class="about-feature__index" aria-hidden="true">02</span>
+            <h3 data-i18n="aboutPage.clearInformationTitle">Review the Details</h3>
+            <p data-i18n="aboutPage.clearInformationDescription">Open a vehicle page to see its listed information in one place.</p>
+          </article>
+          <article class="card about-feature">
+            <span class="about-feature__index" aria-hidden="true">03</span>
+            <h3 data-i18n="aboutPage.customerAssistanceTitle">Continue with a Question</h3>
+            <p data-i18n="aboutPage.customerAssistanceDescription">Use the contact page when you want to ask about a listing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section about-focus" aria-labelledby="about-focus-title">
+      <div class="container about-focus__inner">
+        <div class="about-focus__intro">
+          <p class="about-eyebrow" data-i18n="aboutPage.whyEyebrow">WHY JS TOPRECON</p>
+          <h2 class="about-section__title" id="about-focus-title" data-i18n="aboutPage.whyTitle">A Clear Experience from Search to Enquiry</h2>
+          <p class="about-section__lead" data-i18n="aboutPage.whyDescription">The experience is centered on convenient browsing, easy-to-review vehicle information, and a clear route for questions.</p>
+        </div>
+        <ul class="about-focus__points">
+          <li>
+            <span aria-hidden="true">01</span>
+            <div>
+              <h3 data-i18n="aboutPage.convenientBrowsingTitle">Convenient Browsing</h3>
+              <p data-i18n="aboutPage.convenientBrowsingDescription">Move between the inventory and vehicle pages with a clear route.</p>
+            </div>
+          </li>
+          <li>
+            <span aria-hidden="true">02</span>
+            <div>
+              <h3 data-i18n="aboutPage.clearPresentationTitle">Clear Vehicle Information</h3>
+              <p data-i18n="aboutPage.clearPresentationDescription">Review listed details in a consistent layout.</p>
+            </div>
+          </li>
+          <li>
+            <span aria-hidden="true">03</span>
+            <div>
+              <h3 data-i18n="aboutPage.directEnquiryTitle">Customer Enquiries</h3>
+              <p data-i18n="aboutPage.directEnquiryDescription">Find a dedicated contact route for vehicle questions.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="about-section about-journey" aria-labelledby="about-journey-title">
+      <div class="container">
+        <div class="section-heading about-section__heading">
+          <p class="section-heading__eyebrow" data-i18n="aboutPage.journeyEyebrow">CUSTOMER EXPERIENCE</p>
+          <h2 class="section-heading__title" id="about-journey-title" data-i18n="aboutPage.journeyTitle">A Simple Three-Step Journey</h2>
+          <p class="section-heading__description" data-i18n="aboutPage.journeyDescription">Start with a listing, review its details, then contact JS TOPRECON with questions.</p>
+        </div>
+        <ol class="about-journey__steps">
+          <li class="about-journey__step">
+            <span class="about-journey__number" aria-hidden="true">01</span>
+            <h3 data-i18n="aboutPage.stepOneTitle">Explore the Inventory</h3>
+            <p data-i18n="aboutPage.stepOneDescription">Browse listings and open a vehicle that interests you.</p>
+          </li>
+          <li class="about-journey__step">
+            <span class="about-journey__number" aria-hidden="true">02</span>
+            <h3 data-i18n="aboutPage.stepTwoTitle">Review Vehicle Details</h3>
+            <p data-i18n="aboutPage.stepTwoDescription">Check the available vehicle information on its page.</p>
+          </li>
+          <li class="about-journey__step">
+            <span class="about-journey__number" aria-hidden="true">03</span>
+            <h3 data-i18n="aboutPage.stepThreeTitle">Make an Enquiry</h3>
+            <p data-i18n="aboutPage.stepThreeDescription">Use the contact page to ask JS TOPRECON about a listing.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="about-cta" aria-labelledby="about-cta-title">
+      <div class="container about-cta__inner">
+        <div>
+          <p class="about-eyebrow" data-i18n="aboutPage.ctaEyebrow">START EXPLORING</p>
+          <h2 id="about-cta-title" data-i18n="home.contactTitle">Looking for Your Next Car?</h2>
+          <p data-i18n="aboutPage.ctaDescription">Browse the vehicle listings or contact JS TOPRECON with an enquiry.</p>
+        </div>
+        <div class="about-cta__actions">
+          <a class="button button--gold" href="inventory.html" data-i18n="home.exploreInventory">Explore Inventory</a>
+          <a class="button button--secondary" href="contact.html" data-i18n="home.contactUs">Contact Us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <a class="whatsapp-floating" href="#" target="_blank" rel="noopener noreferrer" data-whatsapp hidden data-i18n-attr="aria-label=common.whatsapp">
+    <span aria-hidden="true">WA</span><span data-i18n="common.whatsapp">WhatsApp</span>
+  </a>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <a class="site-brand site-footer__brand" href="index.html" aria-label="JS TOPRECON home" data-i18n-attr="aria-label=common.homeBrandLabel">
+          <span class="site-brand__name">JS TOPRECON</span>
+          <span class="site-brand__tagline" data-i18n="common.brandTagline">Imported &amp; Recon Cars</span>
+        </a>
+        <p class="site-footer__description" data-i18n="common.footerDescription">A considered selection of imported and recon cars.</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer navigation" data-i18n-attr="aria-label=common.footerNavigation">
+        <a class="site-footer__link" href="inventory.html" data-i18n="common.inventory">Inventory</a>
+        <a class="site-footer__link" href="about.html" data-i18n="common.about">About</a>
+        <a class="site-footer__link" href="contact.html" data-i18n="common.contact">Contact</a>
+        <a class="site-footer__link" href="#" target="_blank" rel="noopener noreferrer" data-whatsapp data-i18n="common.whatsapp" hidden>WhatsApp</a>
+      </nav>
+      <div class="site-footer__bottom">
+        <p>&copy; <span data-current-year>2026</span> <span data-i18n="common.copyright">JS TOPRECON. All rights reserved.</span></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

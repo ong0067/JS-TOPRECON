@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Edit vehicle information in the JS TOPRECON inventory.">
+  <title>Edit Vehicle | JS TOPRECON</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="../js/supabase-config.js" defer></script>
+  <script src="../js/supabase-client.js" defer></script>
+  <script src="../js/admin-auth.js" defer></script>
+  <script type="application/x-jstoprecon-vehicle-consumer" data-vehicle-consumer="../js/admin-edit-vehicle.js"></script>
+</head>
+<body class="admin-dashboard" data-admin-page="edit-vehicle" hidden>
+  <div class="admin-app">
+    <button class="admin-sidebar-backdrop" type="button" data-sidebar-close aria-label="Close dashboard navigation" hidden></button>
+    <aside class="admin-sidebar" id="admin-sidebar" data-admin-sidebar aria-label="Admin sidebar">
+      <a class="admin-brand admin-sidebar__brand" href="../index.html" aria-label="JS TOPRECON home">
+        <span class="admin-brand__name">JS TOPRECON</span>
+        <span class="admin-brand__tagline">IMPORTED &amp; RECON CARS</span>
+      </a>
+      <p class="admin-sidebar__section-label">WORKSPACE</p>
+      <nav class="admin-sidebar__nav" aria-label="Admin navigation">
+        <a class="admin-sidebar__link" href="dashboard.html">
+          <span class="admin-sidebar__icon" aria-hidden="true">01</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="admin-sidebar__link" href="vehicles.html" aria-current="page">
+          <span class="admin-sidebar__icon" aria-hidden="true">02</span>
+          <span>Vehicles</span>
+        </a>
+        <a class="admin-sidebar__link" href="add-vehicle.html">
+          <span class="admin-sidebar__icon" aria-hidden="true">03</span>
+          <span>Add Vehicle</span>
+        </a>
+        <a class="admin-sidebar__link" href="settings.html">
+          <span class="admin-sidebar__icon" aria-hidden="true">04</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+      <div class="admin-sidebar__footer">
+        <a class="admin-sidebar__link" href="../index.html">
+          <span class="admin-sidebar__icon" aria-hidden="true">&gt;</span>
+          <span>View Website</span>
+        </a>
+        <button class="admin-sidebar__logout" type="button" data-admin-logout>Logout</button>
+      </div>
+    </aside>
+
+    <div class="admin-content">
+      <header class="admin-topbar">
+        <div class="admin-topbar__heading">
+          <button class="admin-sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Open dashboard navigation">
+            <span></span><span></span><span></span>
+          </button>
+          <div>
+            <p class="admin-eyebrow">JS TOPRECON ADMIN</p>
+            <h1>Edit Vehicle</h1>
+          </div>
+        </div>
+        <div class="admin-topbar__profile">
+          <span class="admin-profile__avatar" aria-hidden="true">A</span>
+          <span class="admin-profile__label">Admin Profile</span>
+          <button class="admin-topbar__logout" type="button" data-admin-logout>Logout</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <div class="admin-page-intro">
+          <div>
+            <p class="admin-eyebrow">INVENTORY WORKSPACE</p>
+            <h2>Edit Vehicle Information</h2>
+            <p>Save vehicle details to the shared inventory while keeping existing images unchanged.</p>
+          </div>
+          <span class="admin-demo-badge">LIVE INVENTORY</span>
+        </div>
+
+        <p class="admin-dashboard__notice" role="note">
+          Vehicle details are saved to the inventory. Image upload, replacement, removal, and ordering are not available here; existing image records and Storage objects remain unchanged.
+        </p>
+
+        <section class="admin-vehicle-empty" data-edit-load-error role="alert" aria-live="assertive" hidden>
+          <h3>Unable to Load Vehicle</h3>
+          <p data-edit-load-error-message></p>
+          <a class="button button--secondary" href="vehicles.html">Back to Vehicle Management</a>
+        </section>
+
+        <div data-edit-form-wrapper hidden>
+          <form class="card admin-add-form" data-edit-vehicle-form novalidate>
+            <section class="admin-add-section" aria-labelledby="edit-basic-title">
+              <div class="admin-add-section__heading">
+                <p class="admin-eyebrow">01 / VEHICLE RECORD</p>
+                <h2 id="edit-basic-title">Basic Information</h2>
+              </div>
+              <div class="admin-add-fields">
+                <div class="admin-add-field">
+                  <label class="form-label" for="edit-id">Vehicle ID (Stock ID) <span aria-hidden="true">*</span></label>
+                  <input class="form-control" id="edit-id" name="id" type="text" required readonly autocomplete="off" data-edit-field="id" aria-describedby="edit-id-error">
+                  <p class="admin-add-field__error" id="edit-id-error" data-field-error="id" aria-live="polite"></p>
+                </div>
+                <div class="admin-add-field">
+                  <label class="form-label" for="edit-brand">Brand <span aria-hidden="true">*</span></label>
+                  <input class="form-control" id="edit-brand" name="brand" type="text" required autocomplete="off" data-edit-field="brand" aria-describedby="edit-brand-error">
+                  <p class="admin-add-field__error" id="edit-brand-error" data-field-error="brand" aria-live="polite"></p>
+                </div>
+                <div class="admin-add-field">
+                  <label class="form-label" for="edit-model">Model <span aria-hidden="true">*</span></label>
+                  <input class="form-control" id="edit-model" name="model" type="text" required autocomplete="off" data-edit-field="model" aria-describedby="edit-model-error">
+                  <p class="admin-add-field__error" id="edit-model-error" data-field-error="model" aria-live="polite"></p>
+                </div>
+                <div class="admin-add-field">
+                  <label class="form-label" for="edit-year">Year <span aria-hidden="true">*</span></label>
+                  <input class="form-control" id="edit-year" name="year" type="number" min="1886" step="1" required inputmode="numeric" data-edit-field="year" aria-describedby="edit-year-hint edit-year-error">
+                  <p class="admin-add-field__hint" id="edit-year-hint">From 1886 through the current year.</p>
+                  <p class="admin-add-field__error" id="edit-year-error" data-field-error="year" aria-live="polite"></p>
+                </div>
+                <div class="admin-add-field">
+                  <label class="form-label" for="edit-price">Price (MYR) <span aria-hidden="true">*</span></label>
+                  <input class="form-control" id="edit-price" name="priceMyr" type="number" min="0" max="100000000" step="any" required inputmode="decimal" data-edit-field="priceMyr" aria-describedby="edit-price-hint edit-price-error">
+                  <p class="admin-add-field__hint" id="edit-price-hint">Up to MYR 100,000,000.</p>
+                  <p class="admin-add-field__error" id="edit-price-error" data-field-error="priceMyr" aria-live="polite"></p>
+                </div>
+                <div class="admin-add-field">
+                  <label class="form-label" for="edit-mileage">Mileage (KM) <span aria-hidden="true">*</span></label>
+                  <input class="form-control" id="edit-mileage" name="mileageKm" type="number" min="0" max="5000000" step="any" required inputmode="decimal" data-edit-field="mileageKm" aria-describedby="edit-mileage-hint edit-mileage-error">
+                  <p class="admin-add-field__hint" id="edit-mileage-hint">Up to 5,000,000 KM.</p>
+                  <p class="admin-add-field__error" id="edit-mileage-error" data-field-error="mileageKm" aria-live="polite"></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="admin-add-section" aria-labelledby="edit-specifications-title">
+              <div class="admin-add-section__heading">
+                <p class="admin-eyebrow">02 / SPECIFICATIONS</p>
+                <h2 id="edit-specifications-title">Specifications &amp; Status</h2>
+              </div>
+              <div class="admin-add-fields">
+                <div class="admin-add-field">
+                  <label class="form-label" for="edit-transmission">Transmission <span aria-hidden="true">*</span></label>
+                  <select class="form-control" id="edit-transmission" name="transmission" required data-edit-field="transmission" aria-describedby="edit-transmission-error">
+                    <option value="">Select transmission</option>
+                    <option value="Automatic">Automatic</option>
+                    <option value="Manual">Manual</option>
+                  </select>
+                  <p class="admin-add-field__error" id="edit-transmission-error" data-field-error="transmission" aria-live="polite"></p>
+                </div>
+                <div class="admin-add-field">
+                  <label class="form-label" for="edit-status">Vehicle Status <span aria-hidden="true">*</span></label>
+                  <select class="form-control" id="edit-status" name="status" required data-edit-field="status" aria-describedby="edit-status-error">
+                    <option value="">Select status</option>
+                    <option value="available">Available</option>
+                    <option value="reserved">Reserved</option>
+                    <option value="sold">Sold</option>
+                  </select>
+                  <p class="admin-add-field__error" id="edit-status-error" data-field-error="status" aria-live="polite"></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="admin-add-section" aria-labelledby="edit-features-title">
+              <div class="admin-add-section__heading admin-add-section__heading--inline">
+                <div>
+                  <p class="admin-eyebrow">03 / EQUIPMENT</p>
+                  <h2 id="edit-features-title">Features &amp; Equipment</h2>
+                </div>
+                <p class="admin-feature-count" aria-live="polite"><strong data-feature-count>0</strong> selected</p>
+              </div>
+              <p class="admin-add-section__description">Review confirmed equipment for this vehicle. Unlisted features are not selected automatically.</p>
+
+              <div class="admin-feature-categories">
+                <fieldset class="admin-feature-category">
+                  <legend>Exterior &amp; Comfort</legend>
+                  <div class="admin-feature-grid">
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Sunroof" data-feature-option><span>Sunroof</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Panoramic Sunroof" data-feature-option><span>Panoramic Sunroof</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Power Tailgate" data-feature-option><span>Power Tailgate</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Electric Seats" data-feature-option><span>Electric Seats</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Leather Seats" data-feature-option><span>Leather Seats</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Seat Memory" data-feature-option><span>Seat Memory</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Ventilated Seats" data-feature-option><span>Ventilated Seats</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Heated Seats" data-feature-option><span>Heated Seats</span></label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="admin-feature-category">
+                  <legend>Safety &amp; Assistance</legend>
+                  <div class="admin-feature-grid">
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="360° Surround View Camera" data-feature-option><span>360° Surround View Camera</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Reverse Camera" data-feature-option><span>Reverse Camera</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Blind Spot Monitor (BSM)" data-feature-option><span>Blind Spot Monitor (BSM)</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Lane Keep Assist (LKA)" data-feature-option><span>Lane Keep Assist (LKA)</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Adaptive Cruise Control (ACC)" data-feature-option><span>Adaptive Cruise Control (ACC)</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Autonomous Emergency Braking (AEB)" data-feature-option><span>Autonomous Emergency Braking (AEB)</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Parking Sensors" data-feature-option><span>Parking Sensors</span></label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="admin-feature-category">
+                  <legend>Technology &amp; Entertainment</legend>
+                  <div class="admin-feature-grid">
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Head-Up Display (HUD)" data-feature-option><span>Head-Up Display (HUD)</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Digital Instrument Cluster" data-feature-option><span>Digital Instrument Cluster</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Apple CarPlay" data-feature-option><span>Apple CarPlay</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Android Auto" data-feature-option><span>Android Auto</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Wireless Charging" data-feature-option><span>Wireless Charging</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Premium Sound System" data-feature-option><span>Premium Sound System</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Digital Inner Mirror (DIM)" data-feature-option><span>Digital Inner Mirror (DIM)</span></label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="admin-feature-category">
+                  <legend>Driving &amp; Performance</legend>
+                  <div class="admin-feature-grid">
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Drive Mode Selection" data-feature-option><span>Drive Mode Selection</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Paddle Shifters" data-feature-option><span>Paddle Shifters</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Adaptive Suspension" data-feature-option><span>Adaptive Suspension</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Electronic Parking Brake" data-feature-option><span>Electronic Parking Brake</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="Auto Hold" data-feature-option><span>Auto Hold</span></label>
+                    <label class="admin-feature-option"><input type="checkbox" name="features" value="AWD / 4WD" data-feature-option><span>AWD / 4WD</span></label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="admin-custom-feature">
+                <label class="form-label" for="edit-custom-feature">Add a custom feature</label>
+                <div class="admin-custom-feature__controls">
+                  <input class="form-control" id="edit-custom-feature" type="text" autocomplete="off" aria-describedby="edit-custom-feature-message" data-custom-feature>
+                  <button class="button button--secondary" type="button" data-feature-add>Add Feature</button>
+                </div>
+                <p class="admin-feature-message" id="edit-custom-feature-message" data-feature-message role="status" aria-live="polite" hidden></p>
+              </div>
+
+              <div class="admin-selected-features" aria-labelledby="edit-selected-features-title">
+                <h3 id="edit-selected-features-title">Selected Features</h3>
+                <p class="admin-selected-features__empty" data-feature-empty>No features selected.</p>
+                <ul class="admin-selected-features__list" data-selected-features></ul>
+              </div>
+            </section>
+
+            <section class="admin-add-section" aria-labelledby="edit-images-title">
+              <div class="admin-add-section__heading admin-add-section__heading--inline">
+                <div>
+                  <p class="admin-eyebrow">04 / GALLERY</p>
+                  <h2 id="edit-images-title">Vehicle Images</h2>
+                </div>
+                <p class="admin-image-count" data-image-count aria-live="polite">0 of 10 images selected</p>
+              </div>
+              <p class="admin-add-section__description" id="edit-image-upload-guidance">
+                Add up to 10 JPG, JPEG, PNG or WEBP images (maximum 10 MB each). Drag cards to reorder them; the Main Image always stays first. Use Main or Remove below each card. The current Main Image cannot be deleted until a replacement is saved.
+              </p>
+
+              <div class="admin-image-dropzone" data-image-dropzone tabindex="0" role="button" aria-label="Choose new vehicle images or drop them here" aria-describedby="edit-image-upload-guidance">
+                <span class="admin-image-dropzone__icon" aria-hidden="true">+</span>
+                <span class="admin-image-dropzone__title">Drag and drop new vehicle photos here</span>
+                <span class="admin-image-dropzone__hint">or use the button below to browse files</span>
+              </div>
+
+              <div class="admin-image-upload-controls">
+                <input
+                  class="admin-image-input"
+                  id="edit-vehicle-images"
+                  type="file"
+                  accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                  multiple
+                  tabindex="-1"
+                  aria-hidden="true"
+                  data-image-input
+                >
+                <button class="button button--secondary" type="button" data-image-browse aria-controls="edit-vehicle-images">Choose Images</button>
+                <p class="admin-image-upload-controls__note">Only newly selected images will be uploaded.</p>
+              </div>
+
+              <p class="admin-image-message" id="edit-image-upload-message" data-image-message role="status" aria-live="polite" hidden></p>
+              <div class="admin-image-grid" data-image-grid aria-label="Selected vehicle image previews"></div>
+              <p class="admin-image-preview-gallery__empty" data-image-empty>No images are currently selected for this vehicle.</p>
+            </section>
+
+            <p class="admin-add-status" data-edit-submit-status role="status" aria-live="polite" hidden></p>
+            <div class="admin-add-actions">
+              <button class="button button--secondary" type="reset">Reset Changes</button>
+              <button class="button button--gold" type="submit">Save Vehicle Changes</button>
+            </div>
+          </form>
+
+          <section class="card admin-add-preview" data-vehicle-preview hidden aria-labelledby="edit-preview-title">
+            <div class="admin-add-section__heading">
+              <p class="admin-eyebrow">DEMONSTRATION ONLY</p>
+              <h2 id="edit-preview-title">Temporary Changes Preview</h2>
+            </div>
+            <dl class="admin-add-preview__details" data-preview-details></dl>
+            <div class="admin-add-preview__features">
+              <h3>Features &amp; Equipment</h3>
+              <ul class="admin-selected-features__list" data-preview-features></ul>
+              <p data-preview-no-features hidden>No features are selected for this preview.</p>
+            </div>
+            <div class="admin-add-preview__images">
+              <h3>Vehicle Images</h3>
+              <div class="admin-image-preview-gallery" data-preview-image-gallery aria-label="Vehicle image gallery"></div>
+              <p class="admin-image-preview-gallery__empty" data-preview-no-images hidden>No images are available for this vehicle preview.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in to the JS TOPRECON administration area.">
+  <title>Admin Login | JS TOPRECON</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="../js/supabase-config.js" defer></script>
+  <script src="../js/supabase-client.js" defer></script>
+  <script src="../js/admin-auth.js" defer></script>
+  <script src="../js/admin.js" defer></script>
+</head>
+<body class="admin-login" data-admin-page="login">
+  <header class="admin-login__header">
+    <a class="admin-brand" href="../index.html" aria-label="JS TOPRECON home">
+      <span class="admin-brand__name">JS TOPRECON</span>
+      <span class="admin-brand__tagline">IMPORTED &amp; RECON CARS</span>
+    </a>
+  </header>
+  <main class="admin-login__main">
+    <section class="admin-login__intro" aria-labelledby="admin-login-brand">
+      <p class="admin-eyebrow">ADMINISTRATION</p>
+      <h2 id="admin-login-brand">JS TOPRECON</h2>
+      <p>Vehicle administration</p>
+      <div class="admin-login__rule" aria-hidden="true"></div>
+      <p class="admin-login__support">Sign in with an authorized Admin account.</p>
+    </section>
+    <section class="admin-login__panel card" aria-labelledby="admin-login-title">
+      <p class="admin-eyebrow">ADMIN PORTAL</p>
+      <h1 id="admin-login-title">Admin Login</h1>
+      <p class="admin-login__description">Enter your Admin account email address and password.</p>
+      <p class="admin-demo-notice" role="note">Access is limited to accounts authorized for the Admin area.</p>
+      <form class="admin-login-form" data-admin-login-form novalidate>
+        <div class="admin-field">
+          <label class="form-label" for="admin-email">Email Address</label>
+          <input class="form-control" id="admin-email" name="email" type="email" autocomplete="username" required data-login-field data-error-target="admin-email-error" aria-describedby="admin-email-error">
+          <p class="admin-field__error" id="admin-email-error" data-login-error="email" aria-live="polite"></p>
+        </div>
+        <div class="admin-field">
+          <label class="form-label" for="admin-password">Password</label>
+          <div class="admin-password-field">
+            <input class="form-control" id="admin-password" name="password" type="password" autocomplete="current-password" required data-login-field data-error-target="admin-password-error" aria-describedby="admin-password-error">
+            <button class="admin-password-field__toggle" type="button" data-password-toggle aria-label="Show password" aria-controls="admin-password" aria-pressed="false">Show</button>
+          </div>
+          <p class="admin-field__error" id="admin-password-error" data-login-error="password" aria-live="polite"></p>
+        </div>
+        <p class="admin-remember" role="note">Supabase manages your Admin session.</p>
+        <p class="admin-login-form__status" data-login-status role="status" aria-live="polite" hidden></p>
+        <button class="button button--gold admin-login-form__submit" type="submit" data-login-submit disabled>Login</button>
+      </form>
+      <a class="admin-login__back" href="../index.html">Return to Website</a>
+    </section>
+  </main>
+</body>
+</html>

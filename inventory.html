@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore imported and reconditioned vehicles in the JS TOPRECON inventory." data-i18n-attr="content=seo.inventoryDescription">
+  <title data-i18n="seo.inventoryTitle">Vehicle Inventory | JS TOPRECON</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/inventory.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/site-analytics.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/language.js" defer></script>
+  <script src="js/site-settings.js" defer></script>
+  <script src="js/whatsapp.js" defer></script>
+  <script src="js/vehicles.js" defer></script>
+  <script src="js/vehicle-data.js" defer></script>
+  <script src="js/inventory.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label=common.mainNavigation">
+      <a class="site-brand" href="index.html" aria-label="JS TOPRECON home" data-i18n-attr="aria-label=common.homeBrandLabel">
+        <span class="site-brand__name">JS TOPRECON</span>
+        <span class="site-brand__tagline" data-i18n="common.brandTagline">Imported &amp; Recon Cars</span>
+      </a>
+      <button class="site-nav__toggle" type="button" aria-label="Toggle navigation" data-i18n-attr="aria-label=common.toggleNavigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="site-nav__links" id="primary-navigation">
+        <li><a class="site-nav__link" href="inventory.html" aria-current="page" data-i18n="common.inventory">Inventory</a></li>
+        <li><a class="site-nav__link" href="about.html" data-i18n="common.about">About</a></li>
+        <li><a class="site-nav__link" href="contact.html" data-i18n="common.contact">Contact</a></li>
+        <li><a class="site-nav__whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-whatsapp hidden data-i18n="common.whatsapp">WhatsApp</a></li>
+        <li class="site-nav__language">
+          <select class="site-nav__language-select" data-language-select aria-label="Language" data-i18n-attr="aria-label=common.language">
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+            <option value="ms">Bahasa Melayu</option>
+          </select>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <main class="inventory-page">
+    <section class="inventory-hero" aria-labelledby="inventory-hero-title">
+      <div class="container inventory-hero__inner">
+        <nav class="inventory-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label=common.breadcrumb">
+          <a href="index.html" data-i18n="common.home">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" data-i18n="inventory.breadcrumb">Inventory</span>
+        </nav>
+        <p class="section-heading__eyebrow" data-i18n="inventory.heroEyebrow">JS TOPRECON COLLECTION</p>
+        <h1 id="inventory-hero-title" data-i18n="inventory.heroTitle">Explore Our Collection</h1>
+        <p data-i18n="inventory.heroDescription">Discover imported and reconditioned vehicles.</p>
+      </div>
+    </section>
+
+    <section class="inventory-content container" aria-labelledby="inventory-title" data-inventory>
+      <div class="inventory-heading">
+        <div>
+          <p class="section-heading__eyebrow" data-i18n="inventory.browseEyebrow">Browse vehicles</p>
+          <h2 id="inventory-title" data-i18n="inventory.availableVehicles">Available Vehicles</h2>
+          <p class="inventory-heading__count"><strong data-total-count>—</strong> <span data-i18n="inventory.vehicleCount">vehicles</span></p>
+        </div>
+        <div class="inventory-view" role="group" aria-label="Vehicle display" data-i18n-attr="aria-label=inventory.viewLabel">
+          <button class="inventory-view__button" type="button" data-view="grid" aria-pressed="true" data-i18n="inventory.gridView">Grid View</button>
+          <button class="inventory-view__button" type="button" data-view="list" aria-pressed="false" data-i18n="inventory.listView">List View</button>
+        </div>
+      </div>
+
+      <p class="inventory-demo-notice" role="note">
+        <span data-i18n="inventory.demoNotice">Demonstration data only. These sample vehicles do not represent actual JS TOPRECON inventory.</span>
+      </p>
+
+      <div class="inventory-layout">
+        <aside class="inventory-filter-panel" aria-labelledby="filters-title">
+          <div class="inventory-filter-panel__heading">
+            <div>
+              <h2 id="filters-title" data-i18n="inventory.filtersTitle">Find a vehicle</h2>
+              <p data-i18n="inventory.filtersDescription">Refine the vehicle listings.</p>
+            </div>
+            <span class="filter-count" data-active-filter-count aria-live="polite">0 active</span>
+          </div>
+          <form class="inventory-filters" data-filter-form>
+            <div class="filter-field filter-field--wide">
+              <label class="form-label" for="vehicle-search" data-i18n="inventory.search">Search brand or model</label>
+              <input class="form-control" id="vehicle-search" name="search" type="search" placeholder="e.g. Toyota or Civic" data-i18n-attr="placeholder=inventory.searchPlaceholder" autocomplete="off">
+            </div>
+            <div class="filter-field">
+              <label class="form-label" for="filter-brand" data-i18n="inventory.brand">Brand</label>
+              <select class="form-control" id="filter-brand" name="brand">
+                <option value="" data-i18n="inventory.allBrands">All brands</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label class="form-label" for="filter-model" data-i18n="inventory.model">Model</label>
+              <select class="form-control" id="filter-model" name="model">
+                <option value="" data-i18n="inventory.allModels">All models</option>
+              </select>
+            </div>
+            <fieldset class="filter-group">
+              <legend data-i18n="inventory.year">Year</legend>
+              <div class="filter-group__fields">
+                <div class="filter-field">
+                  <label class="form-label" for="year-min" data-i18n="inventory.from">From</label>
+                  <input class="form-control" id="year-min" name="yearMin" type="number" inputmode="numeric" placeholder="Min" data-i18n-attr="placeholder=inventory.minimum" min="1900" max="2100" aria-describedby="range-error">
+                </div>
+                <div class="filter-field">
+                  <label class="form-label" for="year-max" data-i18n="inventory.to">To</label>
+                  <input class="form-control" id="year-max" name="yearMax" type="number" inputmode="numeric" placeholder="Max" data-i18n-attr="placeholder=inventory.maximum" min="1900" max="2100" aria-describedby="range-error">
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="filter-group">
+              <legend data-i18n="inventory.priceMyr">Price (MYR)</legend>
+              <div class="filter-group__fields">
+                <div class="filter-field">
+                  <label class="form-label" for="price-min" data-i18n="inventory.minimum">Minimum</label>
+                  <input class="form-control" id="price-min" name="priceMin" type="number" inputmode="numeric" placeholder="Min" data-i18n-attr="placeholder=inventory.minimum" min="0" aria-describedby="range-error">
+                </div>
+                <div class="filter-field">
+                  <label class="form-label" for="price-max" data-i18n="inventory.maximum">Maximum</label>
+                  <input class="form-control" id="price-max" name="priceMax" type="number" inputmode="numeric" placeholder="Max" data-i18n-attr="placeholder=inventory.maximum" min="0" aria-describedby="range-error">
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="filter-group">
+              <legend data-i18n="inventory.mileageKm">Mileage (KM)</legend>
+              <div class="filter-group__fields">
+                <div class="filter-field">
+                  <label class="form-label" for="mileage-min" data-i18n="inventory.minimum">Minimum</label>
+                  <input class="form-control" id="mileage-min" name="mileageMin" type="number" inputmode="numeric" placeholder="Min" data-i18n-attr="placeholder=inventory.minimum" min="0" aria-describedby="range-error">
+                </div>
+                <div class="filter-field">
+                  <label class="form-label" for="mileage-max" data-i18n="inventory.maximum">Maximum</label>
+                  <input class="form-control" id="mileage-max" name="mileageMax" type="number" inputmode="numeric" placeholder="Max" data-i18n-attr="placeholder=inventory.maximum" min="0" aria-describedby="range-error">
+                </div>
+              </div>
+            </fieldset>
+            <p class="inventory-validation filter-field--wide" id="range-error" data-range-error role="alert" aria-live="assertive" hidden></p>
+            <div class="filter-field">
+              <label class="form-label" for="filter-transmission" data-i18n="inventory.transmission">Transmission</label>
+              <select class="form-control" id="filter-transmission" name="transmission">
+                <option value="" data-i18n="inventory.anyTransmission">Any transmission</option>
+                <option value="Automatic" data-i18n="inventory.automatic">Automatic</option>
+                <option value="Manual" data-i18n="inventory.manual">Manual</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label class="form-label" for="filter-status" data-i18n="inventory.vehicleStatus">Vehicle status</label>
+              <select class="form-control" id="filter-status" name="status">
+                <option value="" data-i18n="inventory.anyStatus">Any status</option>
+                <option value="available" data-i18n="vehicleStatus.available">Available</option>
+                <option value="reserved" data-i18n="vehicleStatus.reserved">Reserved</option>
+                <option value="sold" data-i18n="vehicleStatus.sold">Sold</option>
+              </select>
+            </div>
+            <div class="inventory-filters__actions">
+              <button class="button button--gold" type="submit" data-i18n="inventory.applyFilters">Apply Filters</button>
+              <button class="button button--secondary" type="button" data-reset-filters data-i18n="inventory.resetFilters">Reset Filters</button>
+            </div>
+          </form>
+        </aside>
+
+        <div class="inventory-results">
+          <div class="inventory-toolbar">
+            <p class="inventory-results__summary" data-results-summary aria-live="polite" data-i18n="inventory.loadingVehicles">Loading live vehicle inventory...</p>
+            <div class="inventory-sort">
+              <label class="form-label" for="inventory-sort" data-i18n="inventory.sortBy">Sort by</label>
+              <select class="form-control" id="inventory-sort" name="sort">
+                <option value="newest" data-i18n="inventory.newestYear">Newest Year</option>
+                <option value="oldest" data-i18n="inventory.oldestYear">Oldest Year</option>
+                <option value="price-low" data-i18n="inventory.priceLow">Price: Low to High</option>
+                <option value="price-high" data-i18n="inventory.priceHigh">Price: High to Low</option>
+                <option value="mileage-low" data-i18n="inventory.mileageLow">Mileage: Low to High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="inventory-active-filters" data-active-filters aria-label="Active filters" data-i18n-attr="aria-label=inventory.activeFilters"></div>
+          <div class="vehicle-grid" data-vehicle-grid data-view="grid" aria-live="polite"></div>
+
+          <div class="inventory-empty" data-empty-state hidden>
+            <h3 data-i18n="inventory.noVehicles">No vehicles found.</h3>
+            <p data-i18n="inventory.noVehiclesDescription">Try adjusting your filters to see more vehicles.</p>
+            <button class="button button--gold" type="button" data-reset-filters data-i18n="inventory.resetFilters">Reset Filters</button>
+          </div>
+
+          <nav class="inventory-pagination" data-pagination aria-label="Inventory pages" data-i18n-attr="aria-label=inventory.pagesLabel"></nav>
+        </div>
+      </div>
+    </section>
+  </main>
+  <a class="whatsapp-floating" href="#" target="_blank" rel="noopener noreferrer" data-whatsapp hidden data-i18n-attr="aria-label=common.whatsapp">
+    <span aria-hidden="true">WA</span><span data-i18n="common.whatsapp">WhatsApp</span>
+  </a>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <a class="site-brand site-footer__brand" href="index.html">
+          <span class="site-brand__name">JS TOPRECON</span>
+          <span class="site-brand__tagline" data-i18n="common.brandTagline">Imported &amp; Recon Cars</span>
+        </a>
+        <p class="site-footer__description" data-i18n="common.footerDescription">A considered selection of imported and recon cars.</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer navigation" data-i18n-attr="aria-label=common.footerNavigation">
+        <a class="site-footer__link" href="inventory.html" data-i18n="common.inventory">Inventory</a>
+        <a class="site-footer__link" href="about.html" data-i18n="common.about">About</a>
+        <a class="site-footer__link" href="contact.html" data-i18n="common.contact">Contact</a>
+        <a class="site-footer__link" href="#" target="_blank" rel="noopener noreferrer" data-whatsapp data-i18n="common.whatsapp" hidden>WhatsApp</a>
+      </nav>
+      <div class="site-footer__bottom">
+        <p>&copy; <span data-current-year>2026</span> <span data-i18n="common.copyright">JS TOPRECON. All rights reserved.</span></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

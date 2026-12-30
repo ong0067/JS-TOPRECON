@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="JS TOPRECON administration dashboard with website traffic analytics and vehicle view rankings.">
+  <title>Admin Dashboard | JS TOPRECON</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="../js/supabase-config.js" defer></script>
+  <script src="../js/supabase-client.js" defer></script>
+  <script src="../js/admin-auth.js" defer></script>
+</head>
+<body class="admin-dashboard" data-admin-page="dashboard" hidden>
+  <div class="admin-app">
+    <button class="admin-sidebar-backdrop" type="button" data-sidebar-close aria-label="Close dashboard navigation" hidden></button>
+    <aside class="admin-sidebar" id="admin-sidebar" data-admin-sidebar aria-label="Admin sidebar">
+      <a class="admin-brand admin-sidebar__brand" href="../index.html" aria-label="JS TOPRECON home">
+        <span class="admin-brand__name">JS TOPRECON</span>
+        <span class="admin-brand__tagline">IMPORTED &amp; RECON CARS</span>
+      </a>
+      <p class="admin-sidebar__section-label">WORKSPACE</p>
+      <nav class="admin-sidebar__nav" aria-label="Admin navigation">
+        <a class="admin-sidebar__link" href="dashboard.html" aria-current="page">
+          <span class="admin-sidebar__icon" aria-hidden="true">01</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="admin-sidebar__link" href="vehicles.html">
+          <span class="admin-sidebar__icon" aria-hidden="true">02</span>
+          <span>Vehicles</span>
+        </a>
+        <a class="admin-sidebar__link" href="add-vehicle.html">
+          <span class="admin-sidebar__icon" aria-hidden="true">03</span>
+          <span>Add Vehicle</span>
+        </a>
+        <a class="admin-sidebar__link" href="settings.html">
+          <span class="admin-sidebar__icon" aria-hidden="true">04</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+      <div class="admin-sidebar__footer">
+        <a class="admin-sidebar__link" href="../index.html">
+          <span class="admin-sidebar__icon" aria-hidden="true">&gt;</span>
+          <span>View Website</span>
+        </a>
+        <button class="admin-sidebar__logout" type="button" data-admin-logout>Logout</button>
+      </div>
+    </aside>
+
+    <div class="admin-content">
+      <header class="admin-topbar">
+        <div class="admin-topbar__heading">
+          <button class="admin-sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Open dashboard navigation">
+            <span></span><span></span><span></span>
+          </button>
+          <div>
+            <p class="admin-eyebrow">JS TOPRECON ADMIN</p>
+            <h1>Dashboard</h1>
+          </div>
+        </div>
+        <div class="admin-topbar__profile">
+          <span class="admin-profile__avatar" aria-hidden="true">A</span>
+          <span class="admin-profile__label">Admin Profile</span>
+          <button class="admin-topbar__logout" type="button" data-admin-logout>Logout</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <div class="admin-page-intro">
+          <div>
+            <p class="admin-eyebrow">OVERVIEW</p>
+            <h2>Website Analytics</h2>
+            <p>Qualified page views and vehicle-detail interest.</p>
+          </div>
+          <button class="button button--secondary" type="button" data-analytics-refresh>Refresh Analytics</button>
+        </div>
+
+        <p class="admin-dashboard__notice" role="note">Page views count after 60 visible seconds; vehicle views after 10. Dates use Malaysia time. These are view events, not unique visitors.</p>
+
+        <section class="admin-stat-grid" aria-label="Website analytics summary">
+          <article class="card admin-stat-card">
+            <p>Total Website Views</p>
+            <strong data-stat-value="total-views">—</strong>
+            <span>All-time recorded page views</span>
+          </article>
+          <article class="card admin-stat-card">
+            <p>Today's Views</p>
+            <strong data-stat-value="today-views">—</strong>
+            <span>Malaysia time</span>
+          </article>
+          <article class="card admin-stat-card">
+            <p>Total Vehicles</p>
+            <strong data-stat-value="total-vehicles">—</strong>
+            <span>Current inventory records</span>
+          </article>
+          <article class="card admin-stat-card">
+            <p>Traffic Growth</p>
+            <strong data-stat-value="traffic-growth">—</strong>
+            <span>Last 30 days vs. prior 30 days</span>
+          </article>
+        </section>
+        <p class="admin-table-status" data-summary-status role="status" aria-live="polite"></p>
+
+        <div class="admin-dashboard-grid">
+          <section class="card admin-panel admin-analytics-panel" aria-labelledby="traffic-title">
+            <div class="admin-panel__heading">
+              <div>
+                <p class="admin-eyebrow">WEBSITE TRAFFIC</p>
+                <h2 id="traffic-title">Daily Page Views</h2>
+              </div>
+              <div class="admin-traffic-presets" role="group" aria-label="Traffic date range">
+                <button class="admin-range-button" type="button" data-traffic-days="7" aria-pressed="false">7 Days</button>
+                <button class="admin-range-button" type="button" data-traffic-days="30" aria-pressed="true">30 Days</button>
+                <button class="admin-range-button" type="button" data-traffic-days="90" aria-pressed="false">90 Days</button>
+              </div>
+            </div>
+
+            <div class="admin-traffic-custom" aria-label="Custom traffic date range">
+              <label class="admin-field" for="traffic-date-from">
+                <span class="form-label">From</span>
+                <input class="form-control" id="traffic-date-from" type="date" data-traffic-from>
+              </label>
+              <label class="admin-field" for="traffic-date-to">
+                <span class="form-label">To</span>
+                <input class="form-control" id="traffic-date-to" type="date" data-traffic-to>
+              </label>
+              <button class="button button--secondary" type="button" data-traffic-apply>Apply Range</button>
+            </div>
+
+            <div class="admin-traffic-stat-grid" aria-label="Selected period traffic statistics">
+              <article>
+                <span>Total Views</span>
+                <strong data-traffic-stat="total">—</strong>
+              </article>
+              <article>
+                <span>Today's Views</span>
+                <strong data-traffic-stat="today">—</strong>
+              </article>
+              <article>
+                <span>Yesterday</span>
+                <strong data-traffic-stat="yesterday">—</strong>
+              </article>
+              <article>
+                <span>Daily Average</span>
+                <strong data-traffic-stat="average">—</strong>
+              </article>
+              <article>
+                <span>Period Growth</span>
+                <strong data-traffic-stat="growth">—</strong>
+              </article>
+            </div>
+
+            <div class="admin-traffic-chart" data-traffic-chart role="status" aria-live="polite">
+              Loading traffic analytics...
+            </div>
+            <p class="admin-table-status" data-traffic-status role="status" aria-live="polite"></p>
+            <details class="admin-traffic-data" data-traffic-data hidden>
+              <summary>Daily view counts</summary>
+              <div class="admin-traffic-data__scroll">
+                <table class="admin-table">
+                  <thead><tr><th scope="col">Date (MYT)</th><th scope="col">Page Views</th></tr></thead>
+                  <tbody data-traffic-rows></tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+
+          <aside class="card admin-panel admin-quick-actions" aria-labelledby="quick-actions-title">
+            <p class="admin-eyebrow">SHORTCUTS</p>
+            <h2 id="quick-actions-title">Quick Actions</h2>
+            <p>Browse public listings or create a vehicle listing in the Admin inventory.</p>
+            <div class="admin-action-list">
+              <a class="admin-action-row" href="../inventory.html">
+                <span class="admin-action-row__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M4 6.5h16M4 12h16M4 17.5h10" />
+                    <circle cx="18" cy="17.5" r="1" />
+                  </svg>
+                </span>
+                <span class="admin-action-row__content">
+                  <span class="admin-action-row__title">View Inventory</span>
+                  <span class="admin-action-row__description">Browse current vehicle listings.</span>
+                </span>
+                <svg class="admin-action-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </a>
+              <a class="admin-action-row" href="add-vehicle.html">
+                <span class="admin-action-row__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M12 5v14M5 12h14" />
+                    <circle cx="12" cy="12" r="9" />
+                  </svg>
+                </span>
+                <span class="admin-action-row__content">
+                  <span class="admin-action-row__title">Add New Vehicle</span>
+                  <span class="admin-action-row__description">Create a new vehicle listing.</span>
+                </span>
+                <svg class="admin-action-row__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+          </aside>
+
+          <section class="card admin-panel admin-ranking-panel" aria-labelledby="vehicle-rankings-title">
+            <div class="admin-panel__heading">
+              <div>
+                <p class="admin-eyebrow">VEHICLE INTEREST</p>
+                <h2 id="vehicle-rankings-title">Most Viewed Vehicles</h2>
+              </div>
+              <label class="admin-ranking-filter" for="vehicle-ranking-period">
+                <span class="form-label">Ranking period</span>
+                <select class="form-control" id="vehicle-ranking-period" data-ranking-period>
+                  <option value="today">Today</option>
+                  <option value="7_days">7 Days</option>
+                  <option value="30_days" selected>30 Days</option>
+                  <option value="all_time">All Time</option>
+                </select>
+              </label>
+            </div>
+            <p class="admin-panel__description">Vehicles with recorded detail-page views, ranked by view count. Share is calculated across current inventory.</p>
+            <p class="admin-table-status" data-ranking-status role="status" aria-live="polite">Loading vehicle rankings...</p>
+            <div class="admin-table-scroll admin-ranking-table-scroll" tabindex="0" role="region" aria-label="Most viewed vehicles">
+              <table class="admin-table admin-ranking-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Rank</th>
+                    <th scope="col">Vehicle</th>
+                    <th scope="col">Total Views</th>
+                    <th scope="col">Share of Vehicle Views</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody data-ranking-rows></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

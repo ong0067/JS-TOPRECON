@@ -1,0 +1,4 @@
+project_id = "js-toprecon"
+
+[functions.record-analytics]
+verify_jwt = false

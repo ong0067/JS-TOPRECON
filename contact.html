@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact JS TOPRECON about imported and reconditioned vehicles. View business contact and location details or send a demonstration enquiry." data-i18n-attr="content=seo.contactDescription">
+  <title data-i18n="seo.contactTitle">Contact Us | JS TOPRECON</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/site-analytics.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/language.js" defer></script>
+  <script src="js/site-settings.js" defer></script>
+  <script src="js/whatsapp.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label=common.mainNavigation">
+      <a class="site-brand" href="index.html" aria-label="JS TOPRECON home" data-i18n-attr="aria-label=common.homeBrandLabel">
+        <span class="site-brand__name">JS TOPRECON</span>
+        <span class="site-brand__tagline" data-i18n="common.brandTagline">Imported &amp; Recon Cars</span>
+      </a>
+      <button class="site-nav__toggle" type="button" aria-label="Toggle navigation" data-i18n-attr="aria-label=common.toggleNavigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="site-nav__links" id="primary-navigation">
+        <li><a class="site-nav__link" href="inventory.html" data-i18n="common.inventory">Inventory</a></li>
+        <li><a class="site-nav__link" href="about.html" data-i18n="common.about">About</a></li>
+        <li><a class="site-nav__link" href="contact.html" aria-current="page" data-i18n="common.contact">Contact</a></li>
+        <li><a class="site-nav__whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-whatsapp hidden data-i18n="common.whatsapp">WhatsApp</a></li>
+        <li class="site-nav__language">
+          <select class="site-nav__language-select" data-language-select aria-label="Language" data-i18n-attr="aria-label=common.language">
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+            <option value="ms">Bahasa Melayu</option>
+          </select>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contact-page">
+    <nav class="contact-breadcrumb container" aria-label="Breadcrumb" data-i18n-attr="aria-label=common.breadcrumb">
+      <a href="index.html" data-i18n="common.home">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" data-i18n="common.contact">Contact</span>
+    </nav>
+
+    <section class="contact-hero" aria-labelledby="contact-hero-title">
+      <div class="container contact-hero__inner">
+        <div class="contact-hero__content">
+          <p class="contact-eyebrow" data-i18n="contactPage.heroEyebrow">GET IN TOUCH</p>
+          <h1 id="contact-hero-title" data-i18n="contactPage.heroTitle">Contact JS TOPRECON</h1>
+          <p class="contact-hero__description" data-i18n="contactPage.heroDescription">For questions about the vehicle collection, use the enquiry form below. Business contact details will be added when confirmed.</p>
+          <a class="button button--gold" href="#contact-enquiry" data-i18n="contactPage.heroCta">Make an Enquiry</a>
+        </div>
+        <div class="contact-hero__aside" aria-hidden="true">
+          <span>JS TOPRECON</span>
+          <span data-i18n="common.brandTagline">Imported &amp; Recon Cars</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section contact-information" aria-labelledby="contact-information-title">
+      <div class="container">
+        <div class="section-heading contact-section__heading">
+          <p class="section-heading__eyebrow" data-i18n="contactPage.informationEyebrow">CONTACT DETAILS</p>
+          <h2 class="section-heading__title" id="contact-information-title" data-i18n="contactPage.informationTitle">Contact Information</h2>
+          <p class="section-heading__description" data-i18n="contactPage.informationDescription">Use the current contact details or open a WhatsApp enquiry.</p>
+        </div>
+        <div class="contact-information__grid">
+          <article class="card contact-card">
+            <span class="contact-card__index" aria-hidden="true">01</span>
+            <h3 data-i18n="contactPage.phoneTitle">Phone</h3>
+            <p class="contact-card__value" data-i18n="contactPage.contactValuePending">To be confirmed</p>
+            <p class="contact-card__description" data-i18n="contactPage.phoneDescription">Business phone number not provided.</p>
+          </article>
+          <article class="card contact-card">
+            <span class="contact-card__index" aria-hidden="true">02</span>
+            <h3 data-i18n="contactPage.whatsappTitle">WhatsApp</h3>
+            <a class="contact-card__value" href="#" target="_blank" rel="noopener noreferrer" data-whatsapp hidden data-i18n="common.whatsapp">WhatsApp</a>
+            <p class="contact-card__description" data-whatsapp-status role="status" hidden></p>
+          </article>
+          <article class="card contact-card">
+            <span class="contact-card__index" aria-hidden="true">03</span>
+            <h3 data-i18n="contactPage.emailTitle">Email</h3>
+            <a class="contact-card__value" data-site-email hidden></a>
+            <p class="contact-card__description" data-site-email-placeholder data-i18n="contactPage.emailDescription">Business email address not provided.</p>
+          </article>
+          <article class="card contact-card">
+            <span class="contact-card__index" aria-hidden="true">04</span>
+            <h3 data-i18n="contactPage.locationTitle">Business Location</h3>
+            <p class="contact-card__value" data-site-address></p>
+            <p class="contact-card__description" data-site-map-placeholder data-i18n="contactPage.locationDescription" hidden>A verified Google Maps link is not available.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section contact-enquiry" id="contact-enquiry" aria-labelledby="contact-form-title">
+      <div class="container contact-enquiry__inner">
+        <div class="contact-enquiry__intro">
+          <p class="section-heading__eyebrow" data-i18n="contactPage.enquiryEyebrow">VEHICLE &amp; GENERAL QUESTIONS</p>
+          <h2 class="section-heading__title" id="contact-form-title" data-i18n="contactPage.formTitle">Send an Enquiry</h2>
+          <p class="section-heading__description" data-i18n="contactPage.formDescription">Complete the fields below to check the demonstration form. Your information will not be sent or stored.</p>
+          <div class="contact-demo-notice" role="note">
+            <strong data-i18n="contactPage.demoNoticeTitle">Demonstration form only</strong>
+            <p data-i18n="contactPage.demoNoticeDescription">This form is not connected to email, a database, or a backend. Submitting it will not send your enquiry.</p>
+          </div>
+        </div>
+
+        <form class="contact-form card" data-contact-form novalidate aria-label="Customer enquiry form" data-i18n-attr="aria-label=contactPage.formLabel">
+          <div class="contact-form__grid">
+            <div class="contact-form__field">
+              <label class="form-label" for="contact-name">
+                <span data-i18n="contactPage.fullName">Full Name</span>
+                <span class="contact-form__requirement" aria-hidden="true" data-i18n="contactPage.required">Required</span>
+              </label>
+              <input class="form-control" id="contact-name" name="fullName" type="text" autocomplete="name" required data-contact-field data-error-target="contact-name-error" aria-describedby="contact-name-error">
+              <p class="contact-form__error" id="contact-name-error" data-field-error="fullName" aria-live="polite"></p>
+            </div>
+            <div class="contact-form__field">
+              <label class="form-label" for="contact-email">
+                <span data-i18n="contactPage.emailAddress">Email Address</span>
+                <span class="contact-form__requirement" aria-hidden="true" data-i18n="contactPage.required">Required</span>
+              </label>
+              <input class="form-control" id="contact-email" name="email" type="email" autocomplete="email" required data-contact-field data-error-target="contact-email-error" aria-describedby="contact-email-error">
+              <p class="contact-form__error" id="contact-email-error" data-field-error="email" aria-live="polite"></p>
+            </div>
+            <div class="contact-form__field">
+              <label class="form-label" for="contact-phone">
+                <span data-i18n="contactPage.phoneNumber">Phone Number</span>
+                <span class="contact-form__requirement" aria-hidden="true" data-i18n="contactPage.required">Required</span>
+              </label>
+              <input class="form-control" id="contact-phone" name="phone" type="tel" autocomplete="tel" required data-contact-field data-error-target="contact-phone-error" aria-describedby="contact-phone-error">
+              <p class="contact-form__error" id="contact-phone-error" data-field-error="phone" aria-live="polite"></p>
+            </div>
+            <div class="contact-form__field">
+              <label class="form-label" for="contact-enquiry-type">
+                <span data-i18n="contactPage.enquiryType">Enquiry Type</span>
+                <span class="contact-form__requirement" aria-hidden="true" data-i18n="contactPage.required">Required</span>
+              </label>
+              <select class="form-control" id="contact-enquiry-type" name="enquiryType" required data-contact-field data-error-target="contact-enquiry-type-error" aria-describedby="contact-enquiry-type-error">
+                <option value="" selected disabled data-i18n="contactPage.selectEnquiryType">Select an enquiry type</option>
+                <option value="general" data-i18n="contactPage.generalEnquiry">General Enquiry</option>
+                <option value="vehicle" data-i18n="contactPage.vehicleEnquiry">Vehicle Enquiry</option>
+                <option value="other" data-i18n="contactPage.other">Other</option>
+              </select>
+              <p class="contact-form__error" id="contact-enquiry-type-error" data-field-error="enquiryType" aria-live="polite"></p>
+            </div>
+            <div class="contact-form__field contact-form__field--wide">
+              <label class="form-label" for="contact-model">
+                <span data-i18n="contactPage.vehicleModel">Vehicle Model</span>
+                <span class="contact-form__optional" data-i18n="contactPage.optional">Optional</span>
+              </label>
+              <input class="form-control" id="contact-model" name="vehicleModel" type="text" autocomplete="off" placeholder="Enter a vehicle model if relevant" data-i18n-attr="placeholder=contactPage.vehicleModelPlaceholder">
+            </div>
+            <div class="contact-form__field contact-form__field--wide">
+              <label class="form-label" for="contact-message">
+                <span data-i18n="contactPage.message">Message</span>
+                <span class="contact-form__requirement" aria-hidden="true" data-i18n="contactPage.required">Required</span>
+              </label>
+              <textarea class="form-control contact-form__message" id="contact-message" name="message" rows="6" placeholder="Enter your message" data-i18n-attr="placeholder=contactPage.messagePlaceholder" required data-contact-field data-error-target="contact-message-error" aria-describedby="contact-message-error"></textarea>
+              <p class="contact-form__error" id="contact-message-error" data-field-error="message" aria-live="polite"></p>
+            </div>
+          </div>
+          <p class="contact-form__status" data-form-status role="status" aria-live="polite" hidden></p>
+          <button class="button button--gold contact-form__submit" type="submit" data-contact-submit disabled data-i18n="contactPage.submitEnquiry">Submit Enquiry</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact-section contact-hours" aria-labelledby="contact-hours-title">
+      <div class="container">
+        <div class="section-heading contact-section__heading">
+          <p class="section-heading__eyebrow" data-i18n="contactPage.hoursEyebrow">WHEN TO VISIT</p>
+          <h2 class="section-heading__title" id="contact-hours-title" data-i18n="contactPage.hoursTitle">Business Hours</h2>
+          <p class="section-heading__description" data-i18n="contactPage.hoursDescription">Opening hours have not been provided and are shown as placeholders.</p>
+        </div>
+        <p class="contact-hours__grid" data-site-business-hours hidden></p>
+        <p class="contact-hours__grid" data-site-hours-placeholder data-i18n="contactPage.hoursDescription">Opening hours have not been provided.</p>
+      </div>
+    </section>
+
+    <section class="contact-section contact-location" aria-labelledby="contact-location-title">
+      <div class="container contact-location__inner">
+        <div>
+          <p class="section-heading__eyebrow" data-i18n="contactPage.locationEyebrow">FIND US</p>
+          <h2 class="section-heading__title" id="contact-location-title" data-i18n="contactPage.locationSectionTitle">Business Location</h2>
+          <p class="section-heading__description"><span data-site-address></span><span data-site-map-placeholder data-i18n="contactPage.locationSectionDescription" hidden>A verified Google Maps link is not available.</span></p>
+        </div>
+        <div class="contact-location__actions">
+          <p class="contact-location__note" data-site-map-placeholder data-i18n="contactPage.locationPlaceholderDescription" hidden>No map preview is embedded. Use the verified Google Maps link or directions link when available.</p>
+          <a class="button button--gold" href="#" target="_blank" rel="noopener noreferrer" data-site-maps-link hidden data-i18n="contactPage.mapsOpen">Open in Google Maps</a>
+          <a class="button button--secondary" href="#" target="_blank" rel="noopener noreferrer" data-site-directions-link hidden data-i18n="contactPage.getDirections">Get Directions</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="whatsapp-floating" href="#" target="_blank" rel="noopener noreferrer" data-whatsapp hidden data-i18n-attr="aria-label=common.whatsapp">
+    <span aria-hidden="true">WA</span><span data-i18n="common.whatsapp">WhatsApp</span>
+  </a>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <a class="site-brand site-footer__brand" href="index.html" aria-label="JS TOPRECON home" data-i18n-attr="aria-label=common.homeBrandLabel">
+          <span class="site-brand__name">JS TOPRECON</span>
+          <span class="site-brand__tagline" data-i18n="common.brandTagline">Imported &amp; Recon Cars</span>
+        </a>
+        <p class="site-footer__description" data-i18n="common.footerDescription">A considered selection of imported and recon cars.</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer navigation" data-i18n-attr="aria-label=common.footerNavigation">
+        <a class="site-footer__link" href="inventory.html" data-i18n="common.inventory">Inventory</a>
+        <a class="site-footer__link" href="about.html" data-i18n="common.about">About</a>
+        <a class="site-footer__link" href="contact.html" data-i18n="common.contact">Contact</a>
+        <a class="site-footer__link" href="#" target="_blank" rel="noopener noreferrer" data-whatsapp data-i18n="common.whatsapp" hidden>WhatsApp</a>
+      </nav>
+      <div class="site-footer__bottom">
+        <p>&copy; <span data-current-year>2026</span> <span data-i18n="common.copyright">JS TOPRECON. All rights reserved.</span></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

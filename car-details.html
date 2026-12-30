@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View vehicle details from the JS TOPRECON imported and reconditioned car collection." data-i18n-attr="content=seo.detailsDescription">
+  <title data-i18n="seo.detailsTitle">Vehicle Details | JS TOPRECON</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/details.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/supabase-client.js" defer></script>
+  <script src="js/site-analytics.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/language.js" defer></script>
+  <script src="js/site-settings.js" defer></script>
+  <script src="js/whatsapp.js" defer></script>
+  <script src="js/vehicles.js" defer></script>
+  <script src="js/vehicle-data.js" defer></script>
+  <script src="js/vehicle-details.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label=common.mainNavigation">
+      <a class="site-brand" href="index.html" aria-label="JS TOPRECON home" data-i18n-attr="aria-label=common.homeBrandLabel">
+        <span class="site-brand__name">JS TOPRECON</span>
+        <span class="site-brand__tagline" data-i18n="common.brandTagline">Imported &amp; Recon Cars</span>
+      </a>
+      <button class="site-nav__toggle" type="button" aria-label="Toggle navigation" data-i18n-attr="aria-label=common.toggleNavigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="site-nav__links" id="primary-navigation">
+        <li><a class="site-nav__link" href="inventory.html" data-i18n="common.inventory">Inventory</a></li>
+        <li><a class="site-nav__link" href="about.html" data-i18n="common.about">About</a></li>
+        <li><a class="site-nav__link" href="contact.html" data-i18n="common.contact">Contact</a></li>
+        <li><a class="site-nav__whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-whatsapp hidden data-i18n="common.whatsapp">WhatsApp</a></li>
+        <li class="site-nav__language">
+          <select class="site-nav__language-select" data-language-select aria-label="Language" data-i18n-attr="aria-label=common.language">
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+            <option value="ms">Bahasa Melayu</option>
+          </select>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <main class="details-page">
+    <nav class="details-breadcrumb" aria-label="Breadcrumb" data-i18n-attr="aria-label=common.breadcrumb">
+      <a href="index.html" data-i18n="common.home">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="inventory.html" data-i18n="common.inventory">Inventory</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" data-i18n="details.breadcrumb">Vehicle Details</span>
+    </nav>
+
+    <p class="details-message" data-detail-status role="status" aria-live="polite" data-i18n="details.loading">Loading vehicle details...</p>
+
+    <section class="details-content" data-vehicle-content hidden aria-labelledby="vehicle-title">
+      <div class="details-layout">
+        <section class="details-gallery" aria-label="Vehicle image gallery" data-i18n-attr="aria-label=details.gallery">
+          <div class="vehicle-image-placeholder details-gallery__main" data-gallery-main role="img"></div>
+          <div class="details-gallery__thumbnails" data-gallery-thumbnails role="group" aria-label="Additional vehicle image placeholders" data-i18n-attr="aria-label=details.thumbnails">
+            <div class="vehicle-image-placeholder details-gallery__thumbnail" role="img"><span data-i18n="details.thumbnail">IMAGE UNAVAILABLE</span></div>
+            <div class="vehicle-image-placeholder details-gallery__thumbnail" role="img"><span data-i18n="details.thumbnail">IMAGE UNAVAILABLE</span></div>
+            <div class="vehicle-image-placeholder details-gallery__thumbnail" role="img"><span data-i18n="details.thumbnail">IMAGE UNAVAILABLE</span></div>
+          </div>
+        </section>
+
+        <div class="details-summary">
+          <p class="section-heading__eyebrow" data-i18n="details.collectionEyebrow">JS TOPRECON COLLECTION</p>
+          <h1 id="vehicle-title" data-vehicle-title></h1>
+          <p class="details-summary__price" data-vehicle-price></p>
+          <p class="details-summary__status">
+            <span class="vehicle-status" data-vehicle-status></span>
+          </p>
+          <a class="button button--secondary details-summary__inventory-link" href="inventory.html" data-i18n="details.backToInventory">Back to Inventory</a>
+        </div>
+      </div>
+
+      <div class="details-lower">
+        <section class="details-specifications" aria-labelledby="specifications-title">
+          <p class="section-heading__eyebrow" data-i18n="details.vehicleInformation">Vehicle information</p>
+          <h2 id="specifications-title" data-i18n="details.specifications">Specifications</h2>
+          <dl class="details-specifications__grid" data-vehicle-specifications></dl>
+          <section class="details-features" aria-labelledby="features-title">
+            <h3 id="features-title" data-i18n="details.featuresTitle">Features &amp; Equipment</h3>
+            <p class="details-features__empty" data-empty-features data-i18n="details.noFeatures">No features listed for this vehicle.</p>
+            <ul class="details-features__list" data-vehicle-features hidden></ul>
+          </section>
+        </section>
+
+        <aside class="details-enquiry card" aria-labelledby="enquiry-title">
+          <p class="section-heading__eyebrow" data-i18n="details.enquiryEyebrow">Get in touch</p>
+          <h2 id="enquiry-title" data-i18n="details.enquiryTitle">Interested in this vehicle?</h2>
+          <p data-i18n="details.enquiryDescription">Send a WhatsApp message about this vehicle using the configured contact number.</p>
+          <a class="button button--gold details-enquiry__button" href="#" target="_blank" rel="noopener noreferrer" data-whatsapp-vehicle-details hidden data-i18n="details.whatsappEnquiry">WhatsApp Enquiry</a>
+          <p class="details-enquiry__status" data-whatsapp-status role="status" hidden></p>
+        </aside>
+      </div>
+
+      <section class="details-related" aria-labelledby="related-title">
+        <div class="section-heading">
+          <p class="section-heading__eyebrow" data-i18n="details.relatedEyebrow">Continue exploring</p>
+          <h2 class="section-heading__title" id="related-title" data-i18n="details.relatedTitle">Related Vehicles</h2>
+          <p class="section-heading__description" data-i18n="details.relatedDescription">Explore other vehicles in the collection.</p>
+        </div>
+        <div class="details-related__grid" data-related-vehicles></div>
+      </section>
+    </section>
+
+    <section class="details-not-found card" data-not-found hidden aria-labelledby="not-found-title">
+      <p class="section-heading__eyebrow" data-i18n="details.notFoundEyebrow">Vehicle details</p>
+      <h1 id="not-found-title" data-i18n="details.notFoundTitle">Vehicle Not Found</h1>
+      <p data-not-found-description data-i18n="details.notFoundDescription">The requested vehicle could not be found. Its ID may be missing or invalid.</p>
+      <a class="button button--gold" href="inventory.html" data-i18n="details.returnToInventory">Return to Inventory</a>
+    </section>
+  </main>
+  <a class="whatsapp-floating" href="#" target="_blank" rel="noopener noreferrer" data-whatsapp hidden data-i18n-attr="aria-label=common.whatsapp">
+    <span aria-hidden="true">WA</span><span data-i18n="common.whatsapp">WhatsApp</span>
+  </a>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <a class="site-brand site-footer__brand" href="index.html">
+          <span class="site-brand__name">JS TOPRECON</span>
+          <span class="site-brand__tagline" data-i18n="common.brandTagline">Imported &amp; Recon Cars</span>
+        </a>
+        <p class="site-footer__description" data-i18n="common.footerDescription">A considered selection of imported and recon cars.</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer navigation" data-i18n-attr="aria-label=common.footerNavigation">
+        <a class="site-footer__link" href="inventory.html" data-i18n="common.inventory">Inventory</a>
+        <a class="site-footer__link" href="about.html" data-i18n="common.about">About</a>
+        <a class="site-footer__link" href="contact.html" data-i18n="common.contact">Contact</a>
+        <a class="site-footer__link" href="#" target="_blank" rel="noopener noreferrer" data-whatsapp data-i18n="common.whatsapp" hidden>WhatsApp</a>
+      </nav>
+      <div class="site-footer__bottom">
+        <p>&copy; <span data-current-year>2026</span> <span data-i18n="common.copyright">JS TOPRECON. All rights reserved.</span></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
