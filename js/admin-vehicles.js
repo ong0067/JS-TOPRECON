@@ -1,5 +1,5 @@
 (() => {
-  const scriptBuildMarker = "admin-vehicles-exists-verification-2026-12-29";
+  const scriptBuildMarker = "admin-vehicles-chassis-column-2026-12-31";
   console.info("[JSToprecon] Vehicle management script loaded.", {
     version: scriptBuildMarker,
     source: document.currentScript?.src || null
@@ -166,7 +166,7 @@
     button.className = `admin-vehicle-row-action${modifier ? ` ${modifier}` : ""}`;
     button.dataset.vehicleAction = action;
     button.dataset.vehicleId = vehicle.id;
-    button.setAttribute("aria-label", `${label} ${vehicle.brand} ${vehicle.model}`);
+    button.setAttribute("aria-label", `${label} ${vehicle.brand} ${vehicle.model} (${vehicle.id})`);
     const isDeleting = action === "delete" && deletingVehicleIds.has(vehicle.id);
     button.disabled = isDeleting;
     button.textContent = isDeleting ? "Deleting…" : label;
@@ -185,6 +185,7 @@
     const name = `${vehicle.brand} ${vehicle.model}`;
     row.append(
       createCell(name, "admin-table__vehicle"),
+      createCell(vehicle.id, "admin-table__chassis"),
       createCell(String(vehicle.year)),
       createCell(currencyFormatter.format(vehicle.priceMyr)),
       createCell(`${numberFormatter.format(vehicle.mileageKm)} km`),
@@ -218,7 +219,8 @@
     const matchingVehicles = vehicles
       .filter((vehicle) => {
         const matchesQuery = !query
-          || `${vehicle.brand} ${vehicle.model}`.toLocaleLowerCase().includes(query);
+          || `${vehicle.brand} ${vehicle.model}`.toLocaleLowerCase().includes(query)
+          || vehicle.id.toLocaleLowerCase().includes(query);
         const matchesStatus = !selectedStatus || vehicle.status === selectedStatus;
         const matchesBrand = !selectedBrand || vehicle.brand === selectedBrand;
         return matchesQuery && matchesStatus && matchesBrand;
