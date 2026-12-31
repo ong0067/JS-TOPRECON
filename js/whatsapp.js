@@ -5,6 +5,8 @@
     Automatic: "inventory.automatic",
     Manual: "inventory.manual"
   };
+  // Always send the stable public URL, even from a local or preview build.
+  const publicSiteUrl = "https://js-toprecon.netlify.app/";
   let detailVehicle = null;
 
   const normalizePhoneNumber = (value) => {
@@ -26,7 +28,7 @@
   };
 
   const createVehicleMessage = (vehicle) => {
-    if (!vehicle || typeof vehicle !== "object") {
+    if (!vehicle || typeof vehicle !== "object" || typeof vehicle.id !== "string" || !vehicle.id.trim()) {
       return "";
     }
     const vehicleName = [vehicle.brand, vehicle.model]
@@ -56,6 +58,12 @@
       const transmissionKey = transmissionKeys[vehicle.transmission];
       lines.push(`${translate("common.transmission")}: ${transmissionKey ? translate(transmissionKey) : vehicle.transmission}`);
     }
+    if (["available", "reserved", "sold"].includes(vehicle.status)) {
+      lines.push(`${translate("inventory.vehicleStatus")}: ${translate(`vehicleStatus.${vehicle.status}`)}`);
+    }
+    const vehiclePageUrl = new URL("car-details.html", publicSiteUrl);
+    vehiclePageUrl.searchParams.set("vehicle", vehicle.id);
+    lines.push("", `${translate("whatsapp.vehiclePageUrl")}:`, vehiclePageUrl.href);
     return lines.join("\n");
   };
 

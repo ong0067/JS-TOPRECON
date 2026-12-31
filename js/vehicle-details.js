@@ -12,6 +12,7 @@
     notFoundDescription: "[data-not-found-description]",
     title: "[data-vehicle-title]",
     price: "[data-vehicle-price]",
+    chassis: "[data-vehicle-chassis]",
     vehicleStatus: "[data-vehicle-status]",
     specifications: "[data-vehicle-specifications]",
     features: "[data-vehicle-features]",
@@ -359,6 +360,7 @@
     namespace.whatsapp?.setVehicleDetails(vehicle);
     elements.title.textContent = vehicleName;
     elements.price.textContent = currencyFormat.format(vehicle.priceMyr);
+    elements.chassis.textContent = vehicle.id;
     elements.vehicleStatus.textContent = statusLabel;
     validStatuses.forEach((status) => elements.vehicleStatus.classList.remove(`vehicle-status--${status}`));
     elements.vehicleStatus.classList.add(`vehicle-status--${vehicle.status}`);

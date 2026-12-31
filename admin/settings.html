@@ -194,7 +194,12 @@
               <div class="settings-field settings-field--wide">
                 <label for="settings-maps-url">Google Maps URL</label>
                 <input class="form-control" id="settings-maps-url" type="url" maxlength="2048" data-settings-field="contact.googleMapsUrl">
-                <p class="settings-field__help">A normal Google Maps link is used; short links are not embedded as iframes.</p>
+                <p class="settings-field__help">Used for the Open in Google Maps button. If blank, the company address is searched.</p>
+              </div>
+              <div class="settings-field settings-field--wide">
+                <label for="settings-maps-embed-url">Google Maps embed URL</label>
+                <input class="form-control" id="settings-maps-embed-url" type="url" maxlength="4096" data-settings-field="contact.googleMapsEmbedUrl">
+                <p class="settings-field__help">Google Maps → Share → Embed a map. Paste only the iframe src URL (https://www.google.com/maps/embed?pb=…). Update it whenever the location changes. Settings in this browser are a local preview only.</p>
               </div>
               <div class="settings-field settings-field--wide">
                 <label for="settings-hours">Business hours</label>

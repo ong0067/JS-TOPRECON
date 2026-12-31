@@ -1,6 +1,10 @@
 (() => {
   const namespace = window.JSToprecon = window.JSToprecon || {};
   const storageKey = "jstoprecon.local-site-settings-preview.v1";
+  const legacyMapsUrl = "https://maps.app.goo.gl/K7MUtXirZtwBCoYB6";
+  // Google Maps resolves the supplied street number to Seksyen 13.
+  // Keep the original business address editable in Settings.
+  const defaultMapDestination = "38, Jalan Kemajuan, Seksyen 13, 46200 Petaling Jaya, Selangor, Malaysia";
   const defaultSettings = {
     branding: {
       websiteName: "JS TOPRECON",
@@ -18,7 +22,8 @@
     contact: {
       whatsappNumber: "60183863920",
       address: "38,jalan kemajuan,PJS12, Petaling Jaya, Malaysia, 46200",
-      googleMapsUrl: "https://maps.app.goo.gl/K7MUtXirZtwBCoYB6",
+      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=38%2C%20Jalan%20Kemajuan%2C%20Seksyen%2013%2C%2046200%20Petaling%20Jaya%2C%20Selangor%2C%20Malaysia",
+      googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.9256563790846!2d101.64048161135058!3d3.1143711968481202!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc496196dc9107%3A0x7e5763d2612c7a0!2s38%2C%20Jalan%20Kemajuan%2C%20Seksyen%2013%2C%2046200%20Petaling%20Jaya%2C%20Selangor!5e0!3m2!1sen!2smy!4v1798687101747!5m2!1sen!2smy",
       email: "",
       businessHours: "",
       defaultWhatsAppMessage: "Hi, I am interested in JS TOPRECON vehicles. Could you provide more information?",
@@ -45,6 +50,22 @@
       return false;
     }
   };
+  const isGoogleMapsEmbedUrl = (value) => {
+    if (typeof value !== "string" || value.length > 4096) {
+      return false;
+    }
+    try {
+      const url = new URL(value);
+      return url.origin === "https://www.google.com"
+        && !url.username && !url.password
+        && url.pathname === "/maps/embed"
+        && Boolean(url.searchParams.get("pb"));
+    } catch {
+      return false;
+    }
+  };
+  const mapSearchUrl = (address) =>
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   const isAllowedAssetSource = (value, allowSvg) => (
     typeof value === "string"
     && value.length <= 4200000
@@ -96,6 +117,7 @@
     copyString(contact, "whatsappNumber", normalized.contact, "whatsappNumber", 40);
     copyString(contact, "address", normalized.contact, "address", 300);
     copyString(contact, "googleMapsUrl", normalized.contact, "googleMapsUrl", 2048);
+    copyString(contact, "googleMapsEmbedUrl", normalized.contact, "googleMapsEmbedUrl", 4096);
     copyString(contact, "email", normalized.contact, "email", 254);
     copyString(contact, "businessHours", normalized.contact, "businessHours", 500);
     copyString(contact, "defaultWhatsAppMessage", normalized.contact, "defaultWhatsAppMessage", 500);
@@ -127,8 +149,24 @@
     if (!isValidPhone(normalized.contact.whatsappNumber)) {
       normalized.contact.whatsappNumber = defaultSettings.contact.whatsappNumber;
     }
-    if (normalized.contact.googleMapsUrl && !isGoogleMapsUrl(normalized.contact.googleMapsUrl)) {
-      normalized.contact.googleMapsUrl = defaultSettings.contact.googleMapsUrl;
+    const defaultAddress = normalized.contact.address.trim() === defaultSettings.contact.address.trim();
+    if (normalized.contact.googleMapsUrl === legacyMapsUrl) {
+      normalized.contact.googleMapsUrl = defaultAddress ? defaultSettings.contact.googleMapsUrl : "";
+    }
+    if (
+      (normalized.contact.googleMapsUrl && !isGoogleMapsUrl(normalized.contact.googleMapsUrl))
+      || (!defaultAddress && normalized.contact.googleMapsUrl === defaultSettings.contact.googleMapsUrl)
+    ) {
+      normalized.contact.googleMapsUrl = "";
+    }
+    if (
+      !isGoogleMapsEmbedUrl(normalized.contact.googleMapsEmbedUrl)
+      || !normalized.contact.address.trim()
+      || (normalized.contact.googleMapsEmbedUrl === defaultSettings.contact.googleMapsEmbedUrl
+        && (!defaultAddress || (normalized.contact.googleMapsUrl
+          && normalized.contact.googleMapsUrl !== defaultSettings.contact.googleMapsUrl)))
+    ) {
+      normalized.contact.googleMapsEmbedUrl = "";
     }
     if (!isValidEmail(normalized.contact.email)) {
       normalized.contact.email = "";
@@ -177,6 +215,9 @@
     }
     if (settings.contact.googleMapsUrl && !isGoogleMapsUrl(settings.contact.googleMapsUrl)) {
       errors.push("Enter a secure Google Maps URL.");
+    }
+    if (settings.contact.googleMapsEmbedUrl && !isGoogleMapsEmbedUrl(settings.contact.googleMapsEmbedUrl)) {
+      errors.push("Enter a Google Maps embed URL beginning with https://www.google.com/maps/embed?pb=.");
     }
     if (
       !isAllowedAssetSource(settings.branding.logo, true)
@@ -313,16 +354,6 @@
       element.textContent = contact.address;
       element.hidden = !contact.address;
     });
-    document.querySelectorAll("[data-site-email]").forEach((element) => {
-      element.hidden = !contact.email;
-      if (element instanceof HTMLAnchorElement) {
-        element.href = contact.email ? `mailto:${contact.email}` : "";
-        element.textContent = contact.email;
-      }
-    });
-    document.querySelectorAll("[data-site-email-placeholder]").forEach((element) => {
-      element.hidden = Boolean(contact.email);
-    });
     document.querySelectorAll("[data-site-business-hours]").forEach((element) => {
       element.textContent = contact.businessHours;
       element.hidden = !contact.businessHours;
@@ -331,19 +362,37 @@
       element.hidden = Boolean(contact.businessHours);
     });
 
-    const mapsConfigured = Boolean(contact.googleMapsUrl && contact.address);
+    const address = contact.address.trim();
+    const destination = address === defaultSettings.contact.address.trim()
+      ? defaultMapDestination
+      : address;
+    const mapsUrl = address ? contact.googleMapsUrl || mapSearchUrl(destination) : "";
+    const embedUrl = address && isGoogleMapsEmbedUrl(contact.googleMapsEmbedUrl)
+      ? contact.googleMapsEmbedUrl
+      : "";
     document.querySelectorAll("[data-site-maps-link]").forEach((element) => {
-      element.href = mapsConfigured ? contact.googleMapsUrl : "";
-      element.hidden = !mapsConfigured;
+      element.href = mapsUrl;
+      element.hidden = !mapsUrl;
     });
     document.querySelectorAll("[data-site-directions-link]").forEach((element) => {
-      element.href = contact.address
-        ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(contact.address)}`
+      element.href = address
+        ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`
         : "";
-      element.hidden = !contact.address;
+      element.hidden = !address;
     });
     document.querySelectorAll("[data-site-map-placeholder]").forEach((element) => {
-      element.hidden = mapsConfigured;
+      element.hidden = Boolean(mapsUrl);
+    });
+    document.querySelectorAll("[data-site-map-embed]").forEach((element) => {
+      element.hidden = !embedUrl;
+      if (embedUrl && element.getAttribute("src") !== embedUrl) {
+        element.setAttribute("src", embedUrl);
+      } else if (!embedUrl) {
+        element.removeAttribute("src");
+      }
+    });
+    document.querySelectorAll("[data-site-map-preview-unavailable]").forEach((element) => {
+      element.hidden = Boolean(embedUrl);
     });
   };
 
@@ -370,14 +419,15 @@
       if (errors.length) {
         throw new Error(errors.join(" "));
       }
+      const normalized = normalizeStoredSettings(candidate);
       try {
-        window.localStorage.setItem(storageKey, JSON.stringify(candidate));
+        window.localStorage.setItem(storageKey, JSON.stringify(normalized));
       } catch (error) {
         throw new Error(
           `Local preview settings could not be saved in this browser: ${error?.message || "storage unavailable."}`
         );
       }
-      settings = candidate;
+      settings = normalized;
       applySettings();
       dispatchChange();
       return clone(settings);
