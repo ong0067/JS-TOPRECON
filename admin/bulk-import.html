@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Import vehicle lists, upload photos, and manage inventory in batches.">
+  <title>Bulk Inventory | JS TOPRECON</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/admin-bulk.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="../js/supabase-config.js" defer></script>
+  <script src="../js/supabase-client.js" defer></script>
+  <script src="../js/admin-auth.js" defer></script>
+</head>
+<body class="admin-dashboard" data-admin-page="bulk-import" hidden>
+  <div class="admin-app">
+    <button class="admin-sidebar-backdrop" type="button" data-sidebar-close aria-label="Close dashboard navigation" hidden></button>
+    <aside class="admin-sidebar" id="admin-sidebar" data-admin-sidebar aria-label="Admin sidebar">
+      <a class="admin-brand admin-sidebar__brand" href="../index.html" aria-label="JS TOPRECON home">
+        <span class="admin-brand__name">JS TOPRECON</span>
+        <span class="admin-brand__tagline">IMPORTED &amp; RECON CARS</span>
+      </a>
+      <p class="admin-sidebar__section-label">WORKSPACE</p>
+      <nav class="admin-sidebar__nav" aria-label="Admin navigation">
+        <a class="admin-sidebar__link" href="dashboard.html">
+          <span class="admin-sidebar__icon" aria-hidden="true">01</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="admin-sidebar__link" href="vehicles.html">
+          <span class="admin-sidebar__icon" aria-hidden="true">02</span>
+          <span>Vehicles</span>
+        </a>
+        <a class="admin-sidebar__link" href="add-vehicle.html">
+          <span class="admin-sidebar__icon" aria-hidden="true">03</span>
+          <span>Add Vehicle</span>
+        </a>
+        <a class="admin-sidebar__link" href="bulk-import.html" aria-current="page">
+          <span class="admin-sidebar__icon" aria-hidden="true">04</span>
+          <span>Bulk Import</span>
+        </a>
+        <a class="admin-sidebar__link" href="settings.html">
+          <span class="admin-sidebar__icon" aria-hidden="true">05</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+      <div class="admin-sidebar__footer">
+        <a class="admin-sidebar__link" href="../index.html">
+          <span class="admin-sidebar__icon" aria-hidden="true">&gt;</span>
+          <span>View Website</span>
+        </a>
+        <button class="admin-sidebar__logout" type="button" data-admin-logout>Logout</button>
+      </div>
+    </aside>
+
+    <div class="admin-content">
+      <header class="admin-topbar">
+        <div class="admin-topbar__heading">
+          <button class="admin-sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Open dashboard navigation">
+            <span></span><span></span><span></span>
+          </button>
+          <div>
+            <p class="admin-eyebrow">JS TOPRECON ADMIN</p>
+            <h1>Bulk Inventory</h1>
+          </div>
+        </div>
+        <div class="admin-topbar__profile">
+          <span class="admin-profile__avatar" aria-hidden="true">A</span>
+          <span class="admin-profile__label">Admin Profile</span>
+          <button class="admin-topbar__logout" type="button" data-admin-logout>Logout</button>
+        </div>
+      </header>
+
+      <main class="admin-main bulk-workspace">
+        <div class="admin-page-intro">
+          <div><h2>Bulk Inventory</h2><p>Import supplier lists, match vehicle photos and manage multiple listings in one place.</p></div>
+          <button type="button" class="button button--secondary" id="bulk-refresh">Refresh Inventory</button>
+        </div>
+        <p class="bulk-feedback" id="bulk-feedback" role="status" aria-live="polite">Loading live inventory…</p>
+        <nav class="bulk-jumps" aria-label="Bulk inventory sections">
+          <a href="#bulk-list">Vehicle Import</a><a href="#bulk-photos">Photo Import</a><a href="#bulk-manage">Manage &amp; Export</a>
+        </nav>
+
+        <section class="card admin-panel bulk-panel" id="bulk-list">
+          <div class="bulk-heading"><div><h2>Import Vehicle List</h2><p>Upload a supplier list, review the result, then save valid rows.</p></div>
+            <div class="bulk-actions"><button class="button button--secondary" id="bulk-template" type="button">CSV Template</button><button class="button button--secondary" id="bulk-template-xlsx" type="button">Excel Template</button></div></div>
+          <div class="bulk-config">
+            <label class="bulk-field"><span>Supplier file</span><input class="form-control" type="file" id="bulk-file" accept=".csv,.tsv,.txt,.xlsx,.pdf"><small>CSV, TSV, XLSX, text-based PDF · Up to 500 rows</small></label>
+            <label class="bulk-field"><span>Price calculation</span><select class="form-control" id="bulk-price-mode"><option value="supplier">Supplier: + RM2,000, round up to RM1,000</option><option value="final">Selling price: use exactly as supplied</option></select><small>Same chassis ID = price update only. No other vehicle fields are overwritten.</small></label>
+          </div>
+          <details class="bulk-paste"><summary>Paste a list instead</summary>
+            <label for="bulk-paste" class="bulk-label">Paste CSV or tab-separated data with column headings</label>
+            <textarea id="bulk-paste" class="form-control" rows="5" placeholder="id,brand,model,year,price_myr,mileage_km,transmission,status,features"></textarea>
+            <button type="button" class="button button--secondary" id="bulk-parse">Preview Pasted List</button>
+          </details>
+          <div id="bulk-file-notices" class="bulk-notices" hidden></div>
+          <details id="bulk-extracted" class="bulk-paste" hidden><summary>View extracted PDF text</summary><textarea class="form-control" id="bulk-extracted-text" readonly rows="7" aria-label="Extracted PDF text"></textarea></details>
+          <div class="bulk-stats" aria-label="Import results">
+            <div><span>New Vehicles</span><strong id="bulk-new">0</strong></div><div><span>Price Updates</span><strong id="bulk-price">0</strong></div><div><span>Unchanged</span><strong id="bulk-unchanged">0</strong></div><div><span>Needs Review</span><strong id="bulk-error">0</strong></div>
+          </div>
+          <div class="bulk-heading bulk-subheading"><div><h3>Editable Preview</h3><p>Correct highlighted rows, including chassis IDs and missing details. Scroll to see every field.</p></div><div class="bulk-actions"><button type="button" class="button button--secondary" id="bulk-add-row">Add Row</button><button type="button" class="button button--secondary" id="bulk-clear-list">Clear List</button></div></div>
+          <div class="bulk-table-scroll" tabindex="0" role="region" aria-label="Editable import preview">
+            <table class="bulk-table bulk-preview-table"><thead><tr><th>Result</th><th>Chassis ID</th><th>Brand</th><th>Model</th><th>Year</th><th>Input Price (RM)</th><th>Final Price (RM)</th><th>Mileage (km)</th><th>Transmission</th><th>Status</th><th>Features</th><th>Remove</th></tr></thead><tbody id="bulk-preview-body"></tbody></table>
+          </div>
+          <div class="bulk-footer"><p id="bulk-import-summary">No rows staged.</p><button type="button" class="button button--gold" id="bulk-save-vehicles" disabled>Import Valid Rows</button></div>
+        </section>
+
+        <section class="card admin-panel bulk-panel" id="bulk-photos">
+          <div class="bulk-heading"><div><h2>Bulk Vehicle Photos</h2><p>Match files by chassis ID and compress images before upload. Existing photos are kept.</p></div><button class="button button--secondary" type="button" id="bulk-clear-photos">Clear Photos</button></div>
+          <div class="bulk-config bulk-photo-inputs">
+            <label class="bulk-field"><span>ZIP archive</span><input type="file" class="form-control" id="bulk-photo-zip" accept=".zip"><small>Maximum 100 MB ZIP; extract locally.</small></label>
+            <label class="bulk-field"><span>Photo folder</span><input type="file" class="form-control" id="bulk-photo-folder" webkitdirectory multiple><small>Use subfolders named with chassis IDs.</small></label>
+            <label class="bulk-field"><span>Individual photos</span><input type="file" class="form-control" id="bulk-photo-files" accept="image/jpeg,image/png,image/webp" multiple><small>Flat file names: ID__01.jpg, ID__02.jpg.</small></label>
+          </div>
+          <p class="bulk-note">Example: <code>photos/0372/01.jpg</code> or <code>0372__01.jpg</code>. Match the entire ID, including leading zeros. Up to 300 files per batch, 10 total photos per vehicle. The first sorted photo becomes the main image for an empty gallery.</p>
+          <div class="bulk-table-scroll" tabindex="0" role="region" aria-label="Photo matching preview"><table class="bulk-table"><thead><tr><th>Chassis ID</th><th>Preview</th><th>New Photos</th><th>Gallery</th><th>Result</th><th>Remove</th></tr></thead><tbody id="bulk-photo-body"></tbody></table></div>
+          <details class="bulk-paste" id="bulk-unmatched" hidden><summary id="bulk-unmatched-title">Unmatched photos</summary><ul id="bulk-unmatched-list"></ul></details>
+          <div class="bulk-footer"><p id="bulk-photo-summary">No photos staged.</p><button type="button" class="button button--gold" id="bulk-save-photos" disabled>Upload Matched Photos</button></div>
+        </section>
+
+        <section class="card admin-panel bulk-panel" id="bulk-manage">
+          <div class="bulk-heading"><div><h2>Manage Existing Inventory</h2><p>Search and select specific vehicles, then preview changes or export data.</p></div><div class="bulk-actions"><button class="button button--secondary" id="bulk-export-csv" type="button">Export CSV</button><button class="button button--secondary" id="bulk-export-xlsx" type="button">Export Excel</button></div></div>
+          <div class="bulk-config">
+            <label class="bulk-field"><span>Search by chassis, brand or model</span><input id="bulk-search" class="form-control" type="search" placeholder="Search inventory"></label>
+            <label class="bulk-field"><span>Vehicle status</span><select id="bulk-status-filter" class="form-control"><option value="">All statuses</option><option>available</option><option>reserved</option><option>sold</option></select></label>
+          </div>
+          <div class="bulk-actions"><button class="button button--secondary" id="bulk-select-filtered" type="button">Select Filtered</button><button class="button button--secondary" id="bulk-deselect" type="button">Clear Selection</button><span id="bulk-selected" aria-live="polite">0 selected</span></div>
+          <div class="bulk-table-scroll bulk-inventory-scroll" tabindex="0" role="region" aria-label="Live vehicle inventory"><table class="bulk-table"><thead><tr><th>Select</th><th>Chassis ID</th><th>Vehicle</th><th>Year</th><th>Price (RM)</th><th>Status</th><th>Photos</th></tr></thead><tbody id="bulk-inventory-body"></tbody></table></div>
+          <div class="bulk-operation-grid">
+            <div class="bulk-operation"><h3>Bulk Price Update</h3><label class="bulk-field"><span>Adjustment</span><select id="bulk-adjust-mode" class="form-control"><option value="set">Set selling price</option><option value="add">Increase by</option><option value="subtract">Decrease by</option></select></label><label class="bulk-field"><span>Amount (RM)</span><input class="form-control" id="bulk-adjust-amount" inputmode="decimal" placeholder="2000"></label><button class="button button--secondary" type="button" id="bulk-preview-prices">Preview Prices</button></div>
+            <div class="bulk-operation"><h3>Bulk Status Update</h3><label class="bulk-field"><span>New status</span><select class="form-control" id="bulk-new-status"><option>available</option><option>reserved</option><option>sold</option></select></label><button class="button button--secondary" type="button" id="bulk-preview-status">Preview Status</button></div>
+            <div class="bulk-operation bulk-danger"><h3>Bulk Delete</h3><p>Permanently remove selected vehicles and their stored photos. Requires typed confirmation.</p><button class="button bulk-delete" type="button" id="bulk-delete">Delete Selected</button></div>
+          </div>
+          <div id="bulk-change-preview" hidden>
+            <h3 id="bulk-change-title">Change Preview</h3><div class="bulk-table-scroll" tabindex="0"><table class="bulk-table"><thead><tr><th>Chassis ID</th><th>Vehicle</th><th>Before</th><th>After</th></tr></thead><tbody id="bulk-change-body"></tbody></table></div>
+            <div class="bulk-actions"><button type="button" id="bulk-cancel-change" class="button button--secondary">Cancel</button><button type="button" id="bulk-apply-change" class="button button--gold">Apply Changes</button></div>
+          </div>
+        </section>
+        <section class="card admin-panel bulk-panel" id="bulk-report" hidden>
+          <div class="bulk-heading"><h2>Operation Results</h2><button class="button button--secondary" id="bulk-download-report" type="button">Download Report</button></div>
+          <p id="bulk-report-summary" aria-live="polite"></p>
+          <div class="bulk-table-scroll" tabindex="0"><table class="bulk-table"><thead><tr><th>Chassis ID</th><th>Result</th><th>Details</th></tr></thead><tbody id="bulk-report-body"></tbody></table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
