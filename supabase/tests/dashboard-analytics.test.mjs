@@ -175,6 +175,27 @@ test("all four public page routes qualify while vehicle details do not count as 
   assert.equal(inventory.calls.filter((call) => call.body.eventType === "vehicle_view").length, 0);
 });
 
+test("extensionless hosted routes send the same canonical analytics payloads", async () => {
+  for (const [route, pageType] of [
+    ["index", "home"], ["inventory", "inventory"], ["about", "about"], ["contact", "contact"]
+  ]) {
+    const page = await createTrackingPage(`https://dealer.example/${route}`);
+    await page.advance(60_000);
+    assert.equal(page.calls.length, 1, route);
+    assert.equal(page.calls[0].body.pagePath, `${route}.html`);
+    assert.equal(page.calls[0].body.pageType, pageType);
+  }
+  const details = await createTrackingPage("https://dealer.example/car-details?vehicle=vehicle-42");
+  assert.equal(details.tracker.startVehicleViewTimer("vehicle-42"), true);
+  await details.advance(60_000);
+  assert.equal(details.calls.length, 1);
+  assert.equal(details.calls[0].body.eventType, "vehicle_view");
+  assert.equal(details.calls[0].body.pagePath, "car-details.html");
+  const unknown = await createTrackingPage("https://dealer.example/admin/");
+  await unknown.advance(60_000);
+  assert.equal(unknown.calls.length, 0);
+});
+
 test("vehicle views require 10 visible seconds and only one call per page entry", async () => {
   const page = await createTrackingPage("https://dealer.example/car-details.html?vehicle=vehicle-42");
   assert.equal(page.tracker.startVehicleViewTimer(" vehicle-42 "), true);
