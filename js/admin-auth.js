@@ -7,15 +7,17 @@
     "vehicles",
     "add-vehicle",
     "edit-vehicle",
-    "settings"
+    "settings",
+    "bulk-import"
   ]).has(pageName);
   const loginStatus = document.querySelector("[data-login-status]");
   const protectedScripts = {
     dashboard: ["../js/admin.js"],
-    vehicles: ["../js/vehicles.js", "../js/vehicle-data.js"],
+    vehicles: ["../js/admin-vehicle-delete.js", "../js/vehicles.js", "../js/vehicle-data.js"],
     "edit-vehicle": ["../js/vehicles.js", "../js/vehicle-data.js"],
     "add-vehicle": ["../js/admin-add-vehicle.js"],
-    settings: ["../js/admin-settings.js"]
+    settings: ["../js/admin-settings.js"],
+    "bulk-import": ["../js/admin-vehicle-delete.js", "../js/admin-bulk.js"]
   };
 
   let redirecting = false;

@@ -107,3 +107,41 @@ node --test supabase/tests/*.test.mjs
 4. Add contact and WhatsApp inquiry experiences.
 5. Develop the admin page interfaces.
 6. Connect a production data source and complete accessibility, SEO, and cross-device checks.
+
+### Bulk inventory workspace
+
+Open **Admin → Bulk Import** (`admin/bulk-import.html`). It uses the existing
+authenticated administrator account and the `vehicles`, `vehicle_images`, and
+`vehicle-images` Storage resources. No database migration or server-side key is
+required.
+
+1. Download an Excel or CSV template. The chassis ID must be text (including
+   significant leading zeros); it is the vehicle's unique identity.
+2. Select a CSV, TSV, XLSX (first visible worksheet), or text-based PDF. Use the
+   editable preview to correct missing fields. Supplier mode adds RM2,000 and
+   rounds upward to the next RM1,000; final-price mode keeps the entered price.
+3. Confirm importing the valid rows. A matching ID updates only the price;
+   a new ID inserts a new record. Duplicate IDs inside one import are blocked.
+   Absence from a list never deletes an existing vehicle.
+4. Select a ZIP, directory, or individual JPG/PNG/WEBP files. Use exact chassis
+   directories (`photos/0072/01.jpg`) or filenames (`0072__01.jpg`).
+   Review the matches, then confirm. Photos are resized locally before upload;
+   existing photos and their main image are preserved. Empty galleries use
+   the first sorted photo as main. Maximum 10 per vehicle.
+5. Select vehicles in Manage Existing Inventory to preview price or status
+   changes, export the selected vehicles (or all if none selected), or
+   permanently delete them with typed confirmation. Export includes exact IDs
+   and vehicle data, not the image binaries.
+
+PDF table extraction is best-effort, not OCR. Convert scans or ambiguous
+layouts into the supplied template before saving. Old XLS format must be
+converted to XLSX. Do not enter a guessed chassis ID or missed detail. New
+records require valid year, mileage, transmission, price, make and model.
+Existing IDs only require a valid price. Limit vehicle operations to 500 rows;
+photo batches to 300 files/250 MB extracted (100 MB ZIP). Image compression
+and parsing occur in the administrator's browser. The report records per-item
+success or review; batches are not atomic. Refresh and inspect any partial
+or ambiguous result before retrying. Avoid concurrent editing of the same
+vehicles and galleries from another administrator session.
+
+Local checks: `node --test supabase/tests/admin-bulk.test.mjs`.
