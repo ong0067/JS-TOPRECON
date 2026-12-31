@@ -10,7 +10,13 @@
     ["about.html", "about"],
     ["contact.html", "contact"]
   ]);
-  const pagePath = new URL(window.location.href).pathname.split("/").pop()?.toLowerCase() || "index.html";
+  // Static hosts may serve the same public pages without a .html extension.
+  const pathname = new URL(window.location.href).pathname.toLowerCase();
+  const routeName = pathname === "/js-toprecon/"
+    ? "index.html"
+    : pathname.replace(/\/+$/, "").split("/").pop() || "index.html";
+  const htmlPath = routeName.endsWith(".html") ? routeName : `${routeName}.html`;
+  const pagePath = publicPages.has(htmlPath) || htmlPath === "car-details.html" ? htmlPath : routeName;
   const pageType = publicPages.get(pagePath);
   const isVehicleDetailsPage = pagePath === "car-details.html";
   let pageViewRecorded = false;
